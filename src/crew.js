@@ -16,10 +16,10 @@ function titleLine(){const o=others();if(!o.length||S.mode!=='title')return;cons
 
 /* a name for the wreck. Asked once, after the first run worth writing down */
 let nameThen=null;
-function askName(then){nameThen=then;S.mode='name';$('nmIn').value=save.me&&save.me.n||'';$('nmGo').disabled=!tidy($('nmIn').value);show('name');$('hud').hidden=true;if(!touchy)$('nmIn').focus()}
+function askName(then){nameThen=then;S.mode='name';$('nmIn').value=save.me&&save.me.n||'';$('nmGo').disabled=!tidy($('nmIn').value);$('nmNo').textContent=save.me&&save.me.n?'Leave it':'No name';show('name');$('hud').hidden=true;if(!touchy)$('nmIn').focus()}
 $('nmIn').oninput=()=>{$('nmGo').disabled=!tidy($('nmIn').value)};
 $('nmGo').onclick=()=>{const n=tidy($('nmIn').value);if(!n)return;const m=me(),was=m.n;m.n=n;if(was!==n&&!save.unsent&&save.board[0])save.unsent=save.board[0];store();$('nmIn').blur();sync();const f=nameThen;nameThen=null;f?f():openBoard()};
-$('nmNo').onclick=()=>{save.noName=1;store();$('nmIn').blur();const f=nameThen;nameThen=null;f?f():openBoard()};
+$('nmNo').onclick=()=>{if(!(save.me&&save.me.n)){save.noName=1;store()}$('nmIn').blur();const f=nameThen;nameThen=null;f?f():openBoard()};
 $('nmIn').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'&&!$('nmGo').disabled)$('nmGo').click()});
 const needName=()=>SITE&&!(save.me&&save.me.n)&&!save.noName&&save.board.length>0;
 
@@ -36,5 +36,5 @@ async function openSave(t){const a=un64(t.slice(1)),o=JSON.parse(new TextDecoder
 async function moveLink(){const a=$('oMove');a.hidden=!HOME||!!SITE;if(a.hidden)return;a.href=HOME+'/#p='+await packSave()}
 /* turning up with progress in the link */
 async function takeOver(){const m=/^#p=(.+)$/.exec(location.hash);if(!m||!SITE)return;history.replaceState(null,'',location.pathname);let o;try{o=await openSave(m[1])}catch(e){return}
-  const use=()=>{const keep={me:save.me,unsent:save.unsent};for(const k in save)delete save[k];Object.assign(save,DEF(),o,keep);if(save.board[0]&&!(save.unsent&&save.unsent.km>save.board[0].km))save.unsent=save.board[0];store();sync();const then=()=>{toTitle();banner('You made it','Your cars, coins and slices came with you')};needName()?askName(then):then()};
+  const use=()=>{const keep={me:save.me,unsent:save.unsent};for(const k in save)delete save[k];Object.assign(save,DEF(),o,keep);if(save.board[0]&&!(save.unsent&&save.unsent.km>save.board[0].km))save.unsent=save.board[0];store();sync();const then=()=>{toTitle();$('tLine').textContent='You made it. Your stuff came with you.'};needName()?askName(then):then()};
   if(save.clone<2&&!save.board.length&&!save.seen)use();else{S.mode='carry';$('cyT').textContent='The link has clone '+o.clone+', '+(o.board[0]?kmText(o.board[0].km)+' best':'no distance yet')+' and '+o.coins+' coins. This phone has clone '+save.clone+', '+(save.board[0]?kmText(save.board[0].km)+' best':'no distance yet')+' and '+(save.coins||0)+' coins.';$('cyGo').onclick=use;$('cyNo').onclick=toTitle;show('carry');$('hud').hidden=true}}

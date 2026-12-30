@@ -3,7 +3,7 @@ import { get, put, BlobPreconditionFailedError } from '@vercel/blob';
 import { list, post } from '../lib/board.js';
 import blocked from '../blocked.js';
 
-const FILE = 'board.json';
+const FILE = 'scores.json';
 const store = {
   async load() {
     const r = await get(FILE, { access: 'private', useCache: false });
@@ -26,7 +26,7 @@ const seen = new Map();
 const tooFast = (ip) => { const now = Date.now(), L = (seen.get(ip) || []).filter((t) => now - t < 60000); L.push(now); seen.set(ip, L); if (seen.size > 500) seen.clear(); return L.length > 12; };
 
 export async function GET() {
-  try { return reply({ list: list((await store.load()).d, blocked) }, 200, 'public, max-age=0, s-maxage=60, stale-while-revalidate=600'); }
+  try { return reply({ list: list((await store.load()).d, blocked) }, 200, 'public, max-age=0, s-maxage=60, stale-while-revalidate=60'); }
   catch (e) { console.error(e); return reply({ error: 'The board is having a lie down' }, 500); }
 }
 export async function POST(request) {
