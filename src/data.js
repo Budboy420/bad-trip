@@ -4,7 +4,7 @@ const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,rnd=(a,b)=>a+R()*(b-a
 const angd=(a,b)=>{let d=(a-b)%TAU;return d>Math.PI?d-TAU:d<-Math.PI?d+TAU:d};
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,touchy=matchMedia('(pointer: coarse)').matches;
 const DEF=()=>({clone:1,best:0,wins:0,mute:false,seen:false,coins:null,own:['ss'],car:'ss',found:[],
-  rig:{},board:[],passed:[],slices:[],thurs:1,nums:true,bestKm:0,shed:{},riders:{},ridQ:[],lifts:0,moves:0,junk:[],dash:[],paints:[],paint:{},km:{},list:[],did:[],n:0,fused:[],tix:1,bins:0,stubs:0,depth:0,boost:0,open:[],met:false,passM:{}}),save=DEF();
+  rig:{},board:[],passed:[],slices:[],thurs:1,nums:true,bestKm:0,shed:{},riders:{},ridQ:[],lifts:0,moves:0,junk:[],dash:[],paints:[],paint:{},km:{},list:[],did:[],n:0,fused:[],tix:1,bins:0,stubs:0,depth:0,boost:0,open:[],met:false,passM:{},up:[],sent:{}}),save=DEF();
 try{Object.assign(save,JSON.parse(localStorage.getItem('badtrip')||'{}'))}catch(e){}
 const store=()=>{try{localStorage.setItem('badtrip',JSON.stringify(save))}catch(e){}};
 

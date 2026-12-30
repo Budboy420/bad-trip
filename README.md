@@ -11,7 +11,7 @@ All you wanted was a pie. A 2D car roguelite that runs in a phone browser: five 
 | `public/` | The finished site |
 | `api/board.js` | The scoreboard. `GET` reads it, `POST` adds a run |
 | `lib/board.js` | The scoreboard's rules, tested by `test.mjs` |
-| `blocked.js` | Names or player ids to keep off the board |
+| `blocked.js` | Names or phones to keep off the board |
 
 ## Changing the game
 
@@ -26,7 +26,9 @@ It runs on Vercel. The scoreboard is one private file in a Vercel Blob store con
 
 ## The scoreboard
 
-Each phone makes up its own id and secret key the first time somebody types a name. The board keeps the name, the best run and a hash of the key, and never sends the hash back out. Scores come from the player's own phone, so somebody who knows their way around a browser could fake one. To take a name down, add it to `blocked.js` and put the site up again.
+At the end of every run the game asks whose it was, with the last name already typed in. Each name gets one line with its best run on it, so several people can share a phone. The other runs stay on the phone they were driven on.
+
+Each phone makes up its own id and secret key the first time somebody saves a run. The board keeps the names, the best runs and a hash of the key, and never sends the hash back out. Scores come from the player's own phone, so somebody who knows their way around a browser could fake one. To take a name down, add it to `blocked.js` and put the site up again.
 
 ## Fonts
 

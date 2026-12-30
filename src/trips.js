@@ -36,7 +36,7 @@ const kmText=v=>(v<100?v.toFixed(1):Math.round(v))+' km';
 /* everyone on the board, furthest first */
 const ladder=()=>[...RIVALS.map(q=>({...q,rival:1})),...others(),...save.board].sort((a,b)=>b.km-a.km);
 /* wrecks and parked cars wait at the distance where somebody stopped */
-function plantWrecks(){const mine=save.board.slice(0,5).map(q=>({km:q.km,n:'Clone '+q.c,k:q.k,mine:1,g:q.g})),L=[...RIVALS.map(q=>({km:q.km,n:q.n,id:q.id})),...others().map(q=>({km:q.km,n:q.n,mid:q.id,k:q.k,mate:1,g:q.g,by:q.pie?'Ate the pie':q.by||'Went home'})),...mine].filter(q=>q.km>.4).sort((a,b)=>a.km-b.km);S.marks=L;S.markI=0;wrecks=[]}
+function plantWrecks(){const mine=save.board.slice(0,5).map(q=>({km:q.km,n:q.nm||'Clone '+q.c,k:q.k,mine:1,g:q.g})),L=[...RIVALS.map(q=>({km:q.km,n:q.n,id:q.id})),...others().map(q=>({km:q.km,n:q.n,mid:q.id,k:q.k,mate:1,g:q.g,by:q.pie?'Ate the pie':q.by||'Went home'})),...mine].filter(q=>q.km>.4).sort((a,b)=>a.km-b.km);S.marks=L;S.markI=0;wrecks=[]}
 function stepKm(dt){const c=car;S.near=null;
   for(;;){const q=S.marks[S.markI];if(!q)break;const left=q.km-S.km;if(left>.09){S.near=left<.8?q:null;break}
     /* close enough to put it on the road ahead */
@@ -49,4 +49,4 @@ const prizeText=r=>[r.c&&r.c+' coins',r.t&&(r.t>1?r.t+' scratchies':'A scratchie
 /* the end of a run, one way or the other */
 const runCard=(by,pie)=>{const km=Math.round(S.km*10)/10,top=Object.entries(S.dealt).filter(e=>WEAPONS[e[0]]).sort((a,b)=>b[1]-a[1])[0],all=Object.values(S.dealt).reduce((a,b)=>a+b,0)||1;
   return{c:save.clone,k:save.car,km,t:S.depth,n:S.kills,by,pie:pie?1:0,g:{...rigOf(save.car)},w:top?up[top[0]]>0?wName(top[0]):WEAPONS[top[0]].n:'',s:top?Math.round(top[1]/all*100):0,p:Math.round(S.topP||0)}};
-function logRun(by,pie,q=runCard(by,pie)){S.last=q;delete save.live;if(q.km>=.3){save.board.push(q);save.board.sort((a,b)=>b.km-a.km);save.board.length=Math.min(save.board.length,12)}save.bestKm=Math.max(save.bestKm||0,q.km);store();sync(q);return q}
+function logRun(by,pie,q=runCard(by,pie)){S.last=q;delete save.live;if(q.km>=.3){save.board.push(q);cutBoard()}save.bestKm=Math.max(save.bestKm||0,q.km);store();return q}
