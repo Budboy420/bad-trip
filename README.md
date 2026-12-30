@@ -9,6 +9,7 @@ All you wanted was a pie. A 2D car roguelite that runs in a phone browser: five 
 | `src/` | The game. Plain JavaScript, no framework |
 | `make.py` | Joins `src/` into one page in `public/` |
 | `public/` | The finished site |
+| `public/music/` | The songs, cut into 15 second files. `songs.json` lists the ones that belong to a single trip |
 | `api/board.js` | The scoreboard. `GET` reads it, `POST` adds a run |
 | `lib/board.js` | The scoreboard's rules, tested by `test.mjs` |
 | `blocked.js` | Names or phones to keep off the board |
@@ -17,7 +18,7 @@ All you wanted was a pie. A 2D car roguelite that runs in a phone browser: five 
 
 1. Edit something in `src/`.
 2. Run `python3 make.py`.
-3. Open `public/index.html` in a browser. The scoreboard stays empty there, and everything else works.
+3. Open `public/index.html` in a browser. The scoreboard and the songs need the real site, and everything else works.
 4. Commit `src/` and `public/` together, then put the site up again.
 
 ## Hosting

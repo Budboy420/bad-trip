@@ -45,7 +45,7 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
 <style>
 #title{justify-content:safe space-evenly;gap:8px}
 #title h1{font-size:clamp(92px,min(29vw,17vh),190px)}
-#mutant{width:min(94vw,540px,54vh);height:auto;display:block;animation:bob 3.4s ease-in-out infinite}
+#mutant{width:min(94vw,540px,54vh);height:auto;display:block;animation:bob 3.4s ease-in-out infinite;min-height:0;object-fit:contain}
 @keyframes bob{50%{transform:translateY(-7px) rotate(-1.1deg)}}
 .go{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:430px}
 .go .label:first-child{font-size:25px;transform:rotate(-1.6deg)}
@@ -158,6 +158,7 @@ body:has(.scr.dim:not([hidden])) #hud{opacity:0}
 .box b{font-weight:900;font-size:25px}
 .fine{opacity:.8}
 #pieEye{width:min(64vw,300px,42vh);height:auto}
+#vat,#pieEye{min-height:0;object-fit:contain}
 @media (max-height:740px) and (max-aspect-ratio:5/4){
 .scr{gap:11px;padding-block:12px}.big{font-size:28px;padding:10px 28px 12px}.quiet-b{font-size:17px;min-height:44px;padding:6px 12px}.go{gap:9px}
 #title h1{font-size:min(25vw,14vh)}#mutant{width:min(88vw,45vh)}.go .label:first-child{font-size:21px}#how{font-size:16px}#best{font-size:17px;padding:3px 10px 5px}
@@ -313,6 +314,8 @@ body:has(#seat:not([hidden])) #say{top:203px}
 #deal.four{grid-template-columns:repeat(4,minmax(0,1fr))}#deal.four .card{grid-template-columns:1fr;align-content:start;gap:7px;font-size:15px;line-height:1.08}#deal.four .card canvas{width:42px;height:42px}#deal.four .card b{font-size:20px}}
 @media (min-width:900px) and (min-height:561px){#fGo{grid-template-columns:repeat(auto-fit,minmax(0,1fr));width:min(100%,1080px)}.sign{grid-template-columns:1fr;justify-items:center;text-align:center;align-content:start;padding:18px}.sign canvas{width:130px;height:130px}#deal.four{grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,1120px)}#deal.four .card{grid-template-columns:1fr;padding:14px;font-size:17px}#deal.four .card canvas{width:96px;height:96px}.hb{max-width:96px;font-size:20px;padding:7px 4px 8px}.hb canvas{width:56px;height:56px}#chain{right:20px;top:130px}}
 /* little screens, when there is somebody to say goodbye to */
+@media (max-width:380px) and (min-height:741px){.gnav{gap:9px}.gnav .quiet-b{padding-inline:13px}}
+@media (min-height:701px) and (max-height:850px) and (max-aspect-ratio:5/4){#pause{gap:9px;padding-block:8px}#pause h2.drip{font-size:46px!important}#pause .big{font-size:25px;padding:8px 24px 10px}#pause .row{gap:7px}#pause .quiet-b{font-size:16px;min-height:42px;padding:4px 10px}}
 @media (max-height:620px) and (max-aspect-ratio:5/4){#win:has(#wRide:not([hidden])) #pieEye{width:min(25vw,13.5vh)}#win:has(#wRide:not([hidden])) h2.drip{font-size:min(9.4vw,36px);white-space:nowrap;margin-bottom:.1em}#win:has(#wRide:not([hidden])) h2.drip::before,#win:has(#wRide:not([hidden])) h2.drip::after{text-wrap:nowrap}#win:has(#wRide:not([hidden])) p{font-size:15.5px;line-height:1.12}#win:has(#wRide:not([hidden])) .hub canvas{width:32px;height:32px}#pause:has(#pKick:not([hidden])){gap:6px}#pause:has(#pKick:not([hidden])) .quiet-b{font-size:14.5px;min-height:36px;padding:2px 8px}#pause:has(#pKick:not([hidden])) .row{gap:5px}}
 @media (max-height:560px) and (min-aspect-ratio:5/4){#win:has(#wRide:not([hidden])){gap:3px 22px}#win:has(#wRide:not([hidden])) #pieEye{grid-row:1/6;width:min(26vw,54vh)!important}#win:has(#wRide:not([hidden])) h2.drip{font-size:min(6vw,10vh)}#win:has(#wRide:not([hidden])) p{font-size:16px}#win:has(#wRide:not([hidden])) .hub{grid-column:1!important;grid-row:6}#win:has(#wRide:not([hidden])) .row{grid-row:6;flex-wrap:nowrap;gap:9px}#win:has(#wRide:not([hidden])) .row .big{font-size:20px;padding:7px 14px 9px;min-width:0}#win:has(#wRide:not([hidden])) .row .quiet-b{font-size:16px;padding:4px 10px}#dead #vat{width:min(100%,250px)!important}#dead p{font-size:16px!important}}
 @media (max-height:560px) and (min-aspect-ratio:5/4){#name{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:safe center;justify-items:center;gap:9px 26px;padding-block:8px}#name:has(#nmPic[hidden]){grid-template-columns:1fr}#nmPic{grid-column:1;grid-row:1/5;align-self:center;width:100%}#name h2.drip{font-size:min(6.2vw,15vh)!important;white-space:nowrap}#name h2.drip::before,#name h2.drip::after{text-wrap:nowrap}#name p{font-size:18px;line-height:1.12}#nmIn{font-size:28px;padding:7px 12px 9px}#name .big{font-size:23px;padding:8px 20px 10px;min-width:0}#name .quiet-b{font-size:16.5px;padding:5px 11px}}
@@ -326,6 +329,7 @@ body:has(#seat:not([hidden])) #say{top:203px}
 @media (max-width:340px) and (max-aspect-ratio:5/4){#title h1{font-size:min(22vw,11.5vh)}#mutant{width:min(66vw,30vh)}#title .go{gap:7px}}
 @media (max-height:430px) and (min-aspect-ratio:5/4){#dead{gap:3px 20px;padding-block:6px}#dead #vat{width:min(100%,220px)!important}}
 @media (max-height:350px) and (min-aspect-ratio:5/4){#dead #vat{width:min(100%,170px)!important}#dead p{font-size:15px!important;line-height:1.1}#dead h2.drip{font-size:36px}#dead .box{padding:4px 10px 6px}#dead .hub canvas{width:26px;height:26px}#title h1{font-size:min(23vh,13vw)}}
+@media (max-width:620px) and (min-aspect-ratio:121/200) and (max-aspect-ratio:5/4),(max-width:340px) and (max-height:565px){#title h1{white-space:nowrap;font-size:min(17.2vw,12.6vh);margin-right:56px}}
 </style>
 <section id="shed" class="scr dim page" hidden><div class="gtop"><h2 class="drip" data-t="The shed">The shed</h2><p class="purse"><canvas class="coinpic" aria-hidden="true"></canvas><span class="kitty">0</span></p></div><div id="sList" class="list"></div><div class="row"><button id="sBack" class="big">Back</button><button id="sRef" class="quiet-b">Refund the lot</button></div></section>
 <section id="dairy" class="scr dim page" hidden><div class="gtop"><h2 class="drip" data-t="The dairy">The dairy</h2><p class="purse"><canvas class="coinpic" aria-hidden="true"></canvas><span class="kitty">0</span></p></div><canvas id="gav" width="600" height="270" role="img" aria-label="A dairy between dimensions. Gavin, a grey cat, is behind the counter"></canvas><p id="gSay" class="label"></p><div id="dList" class="list"></div><button id="dBack" class="big">Back</button></section>
@@ -341,6 +345,15 @@ body:has(#seat:not([hidden])) #say{top:203px}
 <section id="carry" class="scr dim" hidden><h2 class="drip" data-t="Which one?" style="font-size:clamp(46px,min(13vw,10vh),84px)">Which one?</h2><p id="cyT"></p><div class="row"><button id="cyGo" class="big">Use the link</button><button id="cyNo" class="quiet-b">Keep this one</button></div><p class="fine">The other one goes in the bin.</p></section>
 <section id="lift" class="scr dim" hidden><canvas id="ltPic" width="800" height="420" role="img" aria-label="Somebody thumbing a lift"></canvas><h2 id="ltN"></h2><p id="ltK">New<span class="pips"></span></p><p id="ltQ" aria-live="polite"></p><dl id="ltL"><div id="ltD"><dt>Does</dt><dd></dd></div><div id="ltW"><dt>Wants</dt><dd></dd></div></dl><div class="row"><button id="ltIn" class="big">Get in</button><button id="ltNo" class="quiet-b">Drive on</button></div><p id="ltOut" class="fine" hidden></p></section>
 <section id="oven" class="scr dim" hidden><h2 class="drip" data-t="Microwave">Microwave</h2><canvas id="ovPic" width="640" height="420" role="img" aria-label="A microwave that fell out of the sky"></canvas><div id="ovTxt" aria-live="polite"></div><div id="ovPick"></div><div class="row"><button id="ovGo" class="big" disabled>Cook it</button><button id="ovSwap" class="quiet-b">Swap them</button><button id="ovNo" class="quiet-b">Leave it</button></div></section>
+
+<style>
+/* sound button for the title and the clone screen. It wobbles until the phone lets it make a noise */
+#tSnd{position:fixed;right:12px;top:12px}
+#tSnd.cold{animation:sndNag 1.2s ease-in-out infinite}
+#tSnd.cold::after{content:"Tap me";position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:8px;white-space:nowrap;font:900 17px/1 "Londrina Solid","Arial Narrow",sans-serif;color:var(--cream);-webkit-text-stroke:5px var(--ink);paint-order:stroke fill}
+@keyframes sndNag{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) scale(1.1)}}
+</style>
+<button id="tSnd" class="ib snd" aria-label="Sound" hidden><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="yes" d="M17 9q2 3 0 6M20 6q4 6 0 12"/><path class="no" d="M17 9l5 6M22 9l-5 6"/></svg></button>
 
 <script>window.BT_SITE={api:'/api/board',url:'https://bad-trip-game.vercel.app'}</script>
 <script src="art.js"></script>
@@ -646,7 +659,7 @@ const TUNES=[{bpm:114,r:41.2,b:[0,-9,0,0,-9,4,0,-9,0,-9,0,1,-9,0,7,5],s:[0,1,4,5
   {bpm:128,r:55,b:[0,0,-9,0,4,-9,4,-9,5,5,-9,5,7,-9,7,-9],s:[0,2,4,7,9,12,14,16,19,21],l:'square',o:12,p:.26,four:1},
   {bpm:94,r:36.7,b:[0,-9,-9,0,-9,-9,3,-9,0,-9,-9,0,-9,1,-9,-9],s:[0,2,3,5,7,8,11,12,14,15],l:'sine',o:8,p:.12,v:2.6,organ:1},
   {bpm:134,r:43.65,b:[0,0,0,1,0,0,0,-9,0,0,0,1,6,6,1,-9],s:[0,1,4,6,7,10,12,13,16,18],l:'sawtooth',o:16,p:.42,v:.6,four:1}];
-function band(){const c=Snd.c;if(!c||c.state!=='running')return;if(!Snd.play){Snd.next=c.currentTime+.08;return}
+function band(){const c=Snd.c;if(!c||c.state!=='running')return;if(!Snd.play||songOk()){Snd.next=c.currentTime+.08;return}
   if(Snd.next<c.currentTime-.3)Snd.next=c.currentTime+.05;
   while(Snd.next<c.currentTime+.17){const Z=TUNES[S.world||0],s=Snd.step%16,bar=Snd.step>>4,at=Math.max(0,Snd.next-c.currentTime),bpm=Z.bpm+(Snd.boss?22:0),root=Z.r*(bar%8>5?Math.pow(2,1/12):1);
     if(Z.four?s%4===0:s===0||s===8||s===6&&bar%2||Snd.boss&&s===14){tone(135,38,.2,'sine',.36,at)}
@@ -660,6 +673,91 @@ function engine(sp,thr,slip,boost){const c=Snd.c;if(!c)return;const t=c.currentT
   e.a.frequency.setTargetAtTime(f,t,.05);e.b.frequency.setTargetAtTime(f*.5+.6,t,.05);e.l.frequency.setTargetAtTime(f*.25,t,.05);
   e.f.frequency.setTargetAtTime(190+sp*.7+(thr>0?240:0)+(boost?700:0),t,.07);const v=on*(.045+(thr>0?.03:0)+(boost?.03:0));e.g.gain.setTargetAtTime(v,t,.06);e.lg.gain.setTargetAtTime(v*.55,t,.06);
   Snd.sq.g.gain.setTargetAtTime(on*clamp((slip-130)/420,0,1)*.11,t,.05);Snd.sq.f.frequency.setTargetAtTime(1150+slip*1.1,t,.06)}
+/* ---------- The soundtrack: songs that follow what is going on ---------- */
+/* A song sits in 15 second files, each with a bit extra on both ends so they join up. Places in it are counted in eighth notes: 0 is the bar the riff starts in, 8 to a bar.
+   zero and e: when that bar starts and how long an eighth note is. map: only for a song that drifts, [eighth, second] pairs from where it stops being steady.
+   parts: what plays for what, bit by bit. The first number is the bit to go round again from, or -1 to stop after the last. -1 and 1e4 are the very start and the very end of the song.
+   alt: where every second go comes in, so they do not all start the same.
+   A trip gets its own song by having an entry under its name in music/songs.json and its files in music/<name>/. Until then it gets the pie song */
+const SONGS={},BITE=15,LAP=.25;
+function addSong(k,q){const m=q.map||[],T=e=>{if(!m.length||e<=m[0][0])return q.zero+e*q.e;let i=1;while(i<m.length-1&&e>m[i][0])i++;const[a,x]=m[i-1],[b,y]=m[i];return x+(e-a)*(y-x)/(b-a)},
+  E=t=>{if(!m.length||t<=m[0][1])return(t-q.zero)/q.e;let i=1;while(i<m.length-1&&t>m[i][1])i++;const[a,x]=m[i-1],[b,y]=m[i];return a+(t-x)*(b-a)/(y-x)},parts={};
+  /* every cut lands a hair before a beat */for(const p in q.parts){const[l,...c]=q.parts[p];parts[p]={l,p:c.map(([a,b])=>[a<0?q.from:T(a)-.03,b>9e3?q.to:T(b)-.03])}}
+  SONGS[k]={k,dir:'music/'+k+'/',n:q.n,vol:q.vol||1,alt:q.alt==null?null:T(q.alt)-.03,T,E,parts,bad:0,goes:0}}
+addSong('pie',{n:18,zero:12.6365,e:60/148,from:.6365,to:268.72,alt:233,map:[[436,189.387],[495,213.278],[520,223.377],[525,225.346],[533,228.578],[538,230.566],[563,240.608],[585,249.413],[589,251.021],[592,252.201],[597,254.224],[600,255.402],[631,267.825]],parts:{
+  menu:[0,[.5,72.5]],                                  // the riff on its own
+  open:[1,[-1,393],[225,249],[49,393]],                // the quiet start, for the drive to the dairy
+  road:[1,[.5,393],[225,249],[49,393]],                // riff, verse, chorus, verse, chorus, then from the louder riff again
+  card:[1,[401,429],[405,429]],                        // one hit from the band, then the piano while the boss introduces itself
+  boss:[1,[429.5,585],[433,585]],                      // the drop, the bridge and the last chorus
+  end:[-1,[585,1e4]],                                  // the last line and the big finish, for when a boss goes down
+  calm:[0,[405,429]]}});                               // just the piano
+const HOME={title:.8,dead:.45,garage:.4,book:.4,shed:.4,dairy:.4,scratch:.4,mum:.4,dash:.4,bench:.4,board:.4,name:.45,carry:.4},VOL={boss:.5,end:.5,card:.6};
+const Tune={g:null,q:SONGS.pie,part:null,i:0,p:0,t:0,soft:0,segs:[],box:{},got:0,bad:0,vol:-1,rest:0,late:0,list:0,cold:null,see:null};
+/* the trip's own song for the road and its boss. The menus, the piano and The Pie itself are always the pie song */
+const songOf=(part,trk=S.trk)=>{const q=SONGS[trk];return q&&q.bad<4&&q.parts[part]&&part!=='menu'&&part!=='calm'&&!(S.bossK==='pie'&&(part==='card'||part==='boss'||part==='end'))?q:SONGS.pie};
+/* the list of trip songs, asked for once */
+function songList(){if(Tune.list)return;Tune.list=1;fetch('music/songs.json').then(x=>x.ok?x.json():{}).then(d=>{for(const k in d)try{addSong(k,d[k])}catch(e){}},()=>{Tune.list=0;Tune.bad++})}
+/* one file of a song: fetched once and kept, but only unpacked while it is needed */
+function piece(s,k,open=true){const id=s.k+'/'+k,q=Tune.box[id]||(Tune.box[id]={});if(q.busy)return null;const no=()=>{s.bad++;Tune.bad++};
+  if(!q.raw){if(!(q.wait>performance.now())){q.busy=1;fetch(s.dir+String(k).padStart(2,'0')+'.mp3').then(x=>x.ok?x.arrayBuffer():Promise.reject(x.status)).then(x=>{q.raw=x;q.busy=0},()=>{q.busy=0;q.wait=performance.now()+3000;no()})}return null}
+  if(open&&!q.buf&&!q.no&&Snd.c){q.busy=1;new Promise((ok,no)=>{const p=Snd.c.decodeAudioData(q.raw.slice(0),ok,no);if(p&&p.catch)p.catch(no)}).then(x=>{q.buf=x;q.busy=0;Tune.got++},()=>{q.no=1;q.busy=0;no()})}
+  return q.buf||null}
+const pieceAt=(s,t)=>Math.max(0,Math.min(s.n-1,Math.floor((t+1e-3)/BITE)));
+/* every file the next few seconds will need */
+function needs(s,part,i,p,sec,set){const C=s.parts[part];for(let n=0;n<9&&sec>0;n++){const z=C.p[i][1],d=Math.min(sec,z-p);for(let k=pieceAt(s,p);k<=pieceAt(s,p+d-.01);k++)set.set(s.k+'/'+k,[s,k]);sec-=d;if(++i===C.p.length){if(C.l<0)return;i=C.l}p=C.p[i][0]}}
+/* line up whatever comes next, about a second early */
+function lineUp(){const c=Snd.c,now=c.currentTime,s=Tune.q;Tune.segs=Tune.segs.filter(q=>q.t1+.4>now);
+  while(Tune.part&&Tune.t<now+1.1){const C=s.parts[Tune.part];if(Tune.p>=C.p[Tune.i][1]-1e-3){if(Tune.i+1<C.p.length)Tune.i++;else if(C.l<0){if(Tune.t<now)Tune.part=null;return}else Tune.i=C.l;Tune.p=C.p[Tune.i][0]}
+    const k=pieceAt(s,Tune.p),z=Math.min((k+1)*BITE,C.p[Tune.i][1]),b=piece(s,k),h=Tune.soft||.02;if(!b)return;
+    if(Tune.t<now+.03)Tune.t=now+.05;const o=c.createBufferSource(),g=c.createGain(),t0=Tune.t,t1=t0+z-Tune.p,a=Math.max(t0-h,now),v=s.vol;o.buffer=b;o.connect(g);g.connect(Tune.g);
+    g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(v,t0+h);g.gain.setValueAtTime(v,t1-.02);g.gain.linearRampToValueAtTime(0,t1+.02);o.start(a,Math.max(0,LAP+Tune.p-k*BITE-(t0-a)));o.stop(t1+.04);
+    Tune.segs.push({o,g,t0,t1,p0:Tune.p,s});Tune.t=t1;Tune.p=z;Tune.soft=0}}
+const segAt=t=>Tune.segs.find(q=>q.t0<=t&&t<q.t1),songAt=t=>{const q=segAt(t);return q?q.p0+t-q.t0:-1};
+/* go to another part. when: the moment it happens. out, soft: how long the old bit takes to go and the new one to come in */
+function cutTo(s,part,when,out=.02,soft=0){for(const q of Tune.segs){if(q.t0>=when-.001){try{q.o.stop()}catch(e){}q.g.disconnect();q.t1=0}else if(q.t1>when-.03){const a=Math.max(when-out,Snd.c.currentTime);q.g.gain.cancelScheduledValues(a);q.g.gain.setValueAtTime(q.s.vol,a);q.g.gain.linearRampToValueAtTime(0,when+out);try{q.o.stop(when+out+.02)}catch(e){}q.t1=when}}
+  Tune.q=s;Tune.part=part;Tune.t=when;Tune.i=0;Tune.p=startOf(s,part);Tune.soft=soft;Tune.late=0;if(part==='road')s.goes++}
+/* the pie song comes in at verse two on every second trip, a trip's own song on every second go */
+const startOf=(s,part)=>part==='road'&&s.alt!=null&&(s===SONGS.pie?S.depth%2===0:s.goes%2===1)?s.alt:s.parts[part].p[0][0];
+/* the next moment that sits in the beat the same way the start of the new part does, so the pulse never trips */
+const onBeat=(s,part)=>{const t=Snd.c.currentTime+.06,q=segAt(t);if(!q)return t;const p=q.p0+t-q.t0,f=s.E(startOf(s,part)+.03)%1;return t+q.s.T(Math.ceil(q.s.E(p+.03)-f-.02)+f)-.03-p};
+/* what goes with what is on the screen, and how loud */
+function mood(){const m=S.mode;
+  if(m==='play'||m==='cards'||m==='pause'||m==='bin'||m==='oven'||m==='lift'||m==='dying'||m==='bossCard'||m==='book'&&bFrom==='pause'){
+    const part=S.ending>0||S.phase==='pie'?'end':S.phase==='boss'?Snd.boss||m==='dying'?'boss':'card':S.phase==='road'||S.phase==='beam'?'open':'road';
+    return[part,m==='dying'?0:m==='pause'||m==='book'?.17:m==='cards'||m==='bin'||m==='oven'||m==='lift'?.38:VOL[part]||.52]}
+  if(m==='win'||m==='fork')return Tune.part==='end'?['end',.45]:['calm',.55];
+  if(m==='story')return['calm',.55];
+  return['menu',HOME[m]||.4]}                              // any other screen gets the riff, turned down
+const songOk=()=>Tune.got>0||Tune.bad<4;                // the made-up band only fills in if the songs can not be loaded
+/* runs every frame */
+function tune(){const c=Snd.c,live=!!c&&c.state==='running',cold=Snd.on&&!live,see=S.mode==='title'?1:S.mode==='dead'?2:0,pie=SONGS.pie;
+  if(see!==Tune.see){Tune.see=see;$('tSnd').hidden=!see;if(see>1)roomy()}
+  if(cold!==Tune.cold){Tune.cold=cold;$('tSnd').classList.toggle('cold',cold)}
+  if(!songOk())return;
+  if(!Snd.on){if(Tune.part&&live){cutTo(pie,'menu',c.currentTime+.05,.04);Tune.part=null}return}
+  if(!live){piece(pie,0,false);piece(pie,1,false);songList();return}
+  songList();if(!Tune.g){Tune.g=c.createGain();Tune.g.gain.value=0;Tune.g.connect(Snd.out)}
+  const now=c.currentTime,[want,vol]=mood(),had=Tune.part,s=want?songOf(want):Tune.q,riff=q=>q==='menu'||q==='road';
+  if(want&&(want!==had||s!==Tune.q)&&S.mode!=='dying'){const p=songAt(now);
+    if(s===Tune.q&&riff(want)&&(riff(had)||had==='open')&&p>=s.parts.road.p[0][0]-1.3&&(had==='open'||p<s.parts.menu.p[0][1]-.2)){Tune.part=want;if(had!=='open')Tune.i=0}      // same riff, so it just carries on
+    else if(had&&Tune.vol>.05&&!piece(s,pieceAt(s,startOf(s,want)))&&now<(Tune.late||(Tune.late=now+4)));      // not here yet, so what is playing hangs on a moment
+    else if(!had){/* a breath after the big finish, then on with it */if(Tune.rest<now)cutTo(s,want,now+.06)}
+    else if(want==='open')cutTo(s,'open',now+.3,.22,.2);
+    else if(want==='calm')cutTo(s,'calm',now+.3,.25,.2);
+    else cutTo(s,want,Tune.vol<.05?now+.08:onBeat(s,want))}
+  if(vol!==Tune.vol){Tune.g.gain.cancelScheduledValues(now);Tune.g.gain.setTargetAtTime(vol,now,vol?vol<Tune.vol?.1:.06:.22);Tune.vol=vol}
+  lineUp();if(had&&!Tune.part)Tune.rest=now+1.5;
+  /* have what is next ready before it is needed, and pack away what is not */
+  const keep=new Map(),near=(q,part)=>{needs(q,part,0,startOf(q,part),3,keep)};for(const q of Tune.segs)keep.set(q.s.k+'/'+pieceAt(q.s,q.p0),[q.s,pieceAt(q.s,q.p0)]);if(Tune.part)needs(Tune.q,Tune.part,Tune.i,Math.min(Tune.p,Tune.q.parts[Tune.part].p[Tune.i][1]-.02),18,keep);
+  if(want==='menu'){const k=(CARS[save.car]||CARS.ss).trip;near(pie,'menu');near(songOf('open',k),'open');near(songOf('road',k),'road')}
+  if(want==='road'&&S.clock>bossAt()-40)near(songOf('card'),'card');if(want==='card')near(songOf('boss'),'boss');if(want==='boss')near(songOf('end'),'end');if(want==='end')near(pie,'calm');
+  if(want==='calm'&&S.mode==='fork')for(const e of S.exits||[])near(songOf('road',e.trk),'road');if(S.mode==='dying'||S.mode==='pause')near(pie,'menu');
+  for(const[q,k]of keep.values())piece(q,k);for(const k in Tune.box)if(!keep.has(k)&&Tune.box[k].buf)Tune.box[k].buf=null}
+/* a long clone number shrinks rather than sliding under the sound button */
+function roomy(){const n=$('dN'),g=document.createRange();n.style.fontSize='';g.selectNodeContents(n);const a=g.getBoundingClientRect(),b=$('tSnd').getBoundingClientRect(),m=innerWidth/2;if(a.right>b.left-8&&a.top<b.bottom&&a.bottom>b.top)n.style.fontSize=parseFloat(getComputedStyle(n).fontSize)*(b.left-8-m)/(a.right-m)+'px'}
+/* phones stay silent until you touch something, so any touch on these screens will do */
+const wake=e=>{if(!Snd.on||!HOME[S.mode]||Snd.c&&Snd.c.state==='running'||e.type==='touchend'&&e.target.closest&&e.target.closest('button'))return;sndStart()};for(const n of['touchend','click','keydown'])addEventListener(n,wake);addEventListener('resize',()=>{if(S.mode==='dead')roomy()});
 /* ---------- Sprites: everything except the car is drawn here in ink ---------- */
 const INK='#0c0a14',CREAM='#fff1d0',RED='#e0312f',DRED='#94142a',PINK='#f0648f',DPINK='#b8356a',TEAL='#11a39c',GOLD='#f5b52b',DGOLD='#b87412',
       GREEN='#a8e81e',GREY='#8790a5',DGREY='#4b5166',SKIN='#eba884',DSKIN='#bd6f50',CHROME='#cfd8e3',DCHROME='#6f7c92',STEEL='#2a2836';
@@ -2346,17 +2444,17 @@ function liftPic(id){const c=$('ltPic'),x=c.getContext('2d'),w=S.world||0,Q=[['#
   if(S.r){const h=riderPic(S.r.id,0,2);x.drawImage(h,600,190,h.ww*1.5,h.wh*1.5)}x.restore();c.setAttribute('aria-label',r.n+', with a thumb out at the side of the road')}
 
 /* ---------- Along for the ride ---------- */
-const mood=v=>{const r=S.r;if(r&&r.id!=='kevin')r.m=clamp(r.m+v,0,1)};
+const cheer=v=>{const r=S.r;if(r&&r.id!=='kevin')r.m=clamp(r.m+v,0,1)};
 /* the part each one plays, a tick at a time */
 const FEEL={
-  nana(r,dt){if(car.boost>0){mood(-.19*dt);if(r.m<.55&&every('oi',5200))tell('nana',pick(RIDERS.nana.oi),2.4)}else{mood(.038*dt);heal(car.max*(.0075+.003*r.lv)*dt)}},
+  nana(r,dt){if(car.boost>0){cheer(-.19*dt);if(r.m<.55&&every('oi',5200))tell('nana',pick(RIDERS.nana.oi),2.4)}else{cheer(.038*dt);heal(car.max*(.0075+.003*r.lv)*dt)}},
   darren(r,dt){const b=r.bet;if(!b){r.k-=dt;if(r.k<=0&&r.m>.02&&S.phase==='run'&&bossAt()-S.clock>20)newBet(r);return}b.l-=dt;if(b.k==='slide')b.p=Math.max(b.p,car.holdT);if(b.p>=b.n&&b.k!=='clean')return betOver(r,1);if(b.l<=0)betOver(r,b.k==='clean')},
   kevin(){},
-  elf(r,dt){mood((car.drifting?.16:-.03)*dt);r.k-=dt;if(r.k<=0){r.k=swapGun()?ridNum('elf',r.lv):8}},
-  barry(r,dt){mood(.007*dt)},
-  you(r,dt){mood(-.012*dt)},
-  barbara(r,dt){mood(.013*dt);r.k-=dt;if(r.k<=0){r.k=[13,11.5,10,8.5][r.lv]*rnd(.85,1.15);suitcase()}},
-  tall(r,dt){mood((S.chainT>S.t?.022:-.05)*dt)}};
+  elf(r,dt){cheer((car.drifting?.16:-.03)*dt);r.k-=dt;if(r.k<=0){r.k=swapGun()?ridNum('elf',r.lv):8}},
+  barry(r,dt){cheer(.007*dt)},
+  you(r,dt){cheer(-.012*dt)},
+  barbara(r,dt){cheer(.013*dt);r.k-=dt;if(r.k<=0){r.k=[13,11.5,10,8.5][r.lv]*rnd(.85,1.15);suitcase()}},
+  tall(r,dt){cheer((S.chainT>S.t?.022:-.05)*dt)}};
 /* what happens when they have had enough of you */
 const MAD={
   nana(){car.boost=0;car.charge=0;car.vx*=.35;car.vy*=.35;hurtCar(6,RIDERS.nana.by);pop('Handbag!',car.x,car.y-60,'#cdb8ff',40);sfx.slap()},
@@ -2369,7 +2467,7 @@ const MAD={
 const BETS=[{k:'kill',s:18,n:()=>Math.max(8,Math.round(S.kr*18*1.25)),t:n=>'Bet you can\u2019t flatten '+n+' in 18 seconds.',h:b=>`${b.p} of ${b.n} flattened`},{k:'slide',s:13,n:()=>2,t:()=>'Bet you can\u2019t hold a slide for 2 seconds.',h:()=>'Slide for 2 seconds'},
   {k:'clean',s:14,n:()=>1,t:()=>'Bet you can\u2019t go 14 seconds without getting hit.',h:()=>'Don\u2019t get hit'},{k:'boost',s:15,n:()=>4,t:()=>'Bet you can\u2019t boost 4 times in 15 seconds.',h:b=>`${b.p} of 4 boosts`},{k:'goo',s:13,n:()=>Math.max(14,Math.round(S.kr*17)),t:n=>'Bet you can\u2019t grab '+n+' bits of goo in 13 seconds.',h:b=>`${b.p} of ${b.n} goo`}];
 function newBet(r){let B=pick(BETS);if(B.k===r.lk)B=pick(BETS);r.lk=B.k;const n=B.n();r.bet={k:B.k,n,p:0,l:B.s,s:B.s,h:B.h};tell('darren',B.t(n),5);sfx.msg()}
-function betOver(r,won){const v=6+4*r.lv+3*S.depth;r.bet=null;r.k=rnd(7,11);if(won){spill(car.x,car.y-20,Math.min(24,v));mood(-.2);sfx.cash();pop('Darren owes you '+v,car.x,car.y-70,'#ffd84a',32)}else{const c=Math.min(save.coins,4+S.depth);save.coins-=c;S.coins=Math.max(0,S.coins-c);mood(.26);sfx.lose();pop(c?'You owe Darren '+c:'You owe Darren',car.x,car.y-70,'#ff8a4a',30)}tell('darren',pick(RIDERS.darren[won?'win':'lose']),2.6)}
+function betOver(r,won){const v=6+4*r.lv+3*S.depth;r.bet=null;r.k=rnd(7,11);if(won){spill(car.x,car.y-20,Math.min(24,v));cheer(-.2);sfx.cash();pop('Darren owes you '+v,car.x,car.y-70,'#ffd84a',32)}else{const c=Math.min(save.coins,4+S.depth);save.coins-=c;S.coins=Math.max(0,S.coins-c);cheer(.26);sfx.lose();pop(c?'You owe Darren '+c:'You owe Darren',car.x,car.y-70,'#ff8a4a',30)}tell('darren',pick(RIDERS.darren[won?'win':'lose']),2.6)}
 const bet=(k,n=1)=>{const r=S.r;if(!r||!r.bet||r.bet.k!==k)return;if(k==='clean')betOver(r,0);else r.bet.p+=n};
 /* take a weapon off the car without a trace */
 function unbolt(k){up[k]=0;delete over[k];if(k==='pigeon'){mates=mates.filter(m=>m.k);arch=null}if(k==='ball')car.wb=null;if(k==='ufo')car.ufo=null}
@@ -2378,10 +2476,10 @@ function suitcase(){const p=local(geo.tail-26,0),q=R();for(let i=0;i<6;i++)parts
   if(q<.27){pies.push({x:p[0],y:p[1],t:0});t='Somebody\u2019s lunch'}else if(q<.55){spill(p[0],p[1],4+S.depth);t='Loose change'}else if(q<.8){for(let i=0;i<9;i++)goos.push({x:p[0],y:p[1],vx:rnd(-220,220),vy:rnd(-220,220),t:0});t='Jam'}else{burst(p[0],p[1],1.5);for(const e of foes)if(hyp(e.x-p[0],e.y-p[1])<190)smash(e,1.1);t='Fireworks'}pop(t,p[0],p[1]-34,'#fff1d0',26);sfx.plop()}
 /* hooks: a kill, a hit, a pie. The last one says how much good the pie did you */
 function rideKill(e){S.kr+=1/12;const r=S.r;if(!r||e.k==='hh')return;bet('kill');if(r.id==='kevin'){if(r.n<r.need&&++r.n>=r.need){r.m=1;tell('kevin',RIDERS.kevin.done);sfx.win()}else r.m=Math.max(r.m,.12+.36*r.n/r.need);if(R()<.3+.12*r.lv){fires.push({x:e.x,y:e.y,l:2.2,m:2.9,d:Math.max(18,e.max*.42),ph:R()*9,src:'perk'});if(fires.length>170)fires.shift()}}}
-function rideHurt(){bet('clean');const r=S.r;if(r&&r.id==='barbara'){mood(-.25);if(r.m>0&&every('glare',3500))pop('Barbara saw that',car.x,car.y-62,'#fdf3dc',26)}}
+function rideHurt(){bet('clean');const r=S.r;if(r&&r.id==='barbara'){cheer(-.25);if(r.m>0&&every('glare',3500))pop('Barbara saw that',car.x,car.y-62,'#fdf3dc',26)}}
 /* true if he pulled you out of the way */
 function rideDodge(){const r=S.r;if(!r||r.id!=='you'||r.out||R()>1/ridNum('you',r.lv))return false;const c=car,s=pick([-1,1]);c.vx+=-Math.sin(c.a)*s*380;c.vy+=Math.cos(c.a)*s*380;c.inv=.55;sfx.whip();pop(pick(RIDERS.you.dodge),c.x,c.y-52,'#ffb05a',30);return true}
-function ridePie(n){const r=S.r;if(!r||r.out)return n;if(r.id==='you'){mood(.34);sfx.chomp();pop(pick(['Mine','Ta','That one\u2019s his']),car.x,car.y-52,'#ffb05a',28);return 0}if(r.id==='barry'){mood(-.2);tell('barry',pick(RIDERS.barry.ate),2.6)}return n}
+function ridePie(n){const r=S.r;if(!r||r.out)return n;if(r.id==='you'){cheer(.34);sfx.chomp();pop(pick(['Mine','Ta','That one\u2019s his']),car.x,car.y-52,'#ffb05a',28);return 0}if(r.id==='barry'){cheer(-.2);tell('barry',pick(RIDERS.barry.ate),2.6)}return n}
 const pieOdds=()=>S.r&&S.r.id==='barry'&&!S.r.out?3+.7*S.r.lv:1;
 /* nearly dead counts as dead */
 const rideReap=()=>S.r&&S.r.id==='tall'&&!S.r.out?.22+.05*S.r.lv:0;
@@ -2888,7 +2986,7 @@ $('dGo').onclick=()=>begin(false);$('dBoss').onclick=()=>begin(true);$('wDeep').
 $('pKick').onclick=()=>{kickOut();$('pKick').hidden=true;sfx.thunk()};$('pGo').onclick=()=>pause(false);$('pAgain').onclick=()=>endRun(logRun(''),()=>begin(false));$('pNum').onclick=()=>{save.nums=!save.nums;store();numLbl()};$('bPause').onclick=()=>pause(true);
 const numLbl=()=>{$('pNum').textContent=save.nums?'Numbers are on':'Numbers are off';$('pNum').setAttribute('aria-pressed',save.nums)};numLbl();
 const sndLbl=()=>{for(const b of document.querySelectorAll('.snd')){b.setAttribute('aria-pressed',Snd.on);b.classList.toggle('off',!Snd.on)}$('pSnd').textContent=Snd.on?'Sound is on':'Sound is off'};
-for(const b of document.querySelectorAll('.snd'))b.onclick=()=>{sndStart();sndOn(!Snd.on);sndLbl()};sndLbl();
+for(const b of document.querySelectorAll('.snd'))b.onclick=()=>{/* the first tap wakes it up, after that it is an on and off switch */const cold=b.id==='tSnd'&&Snd.on&&!(Snd.c&&Snd.c.state==='running');sndStart();if(!cold)sndOn(!Snd.on);sndLbl()};sndLbl();
 $('how').textContent=touchy?'Left thumb steers. Hold the right side to slide, let go to boost. Kills charge up your big move.':'Arrow keys or WASD to drive. Hold space to slide, let go to boost. Kills charge up your big move, and E sets it off.';
 
 /* thumbs: left side steers, right side slides, a drag anywhere steers */
@@ -2909,7 +3007,7 @@ addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=
   if(S.mode==='cards'||S.mode==='fork'){const n=+e.key;if(n>=1&&n<=4){const b=$(S.mode==='fork'?'fGo':'deal').children[n-1];if(b)b.click()}}
   else if(e.code==='Escape'&&BACKS[S.mode])$(BACKS[S.mode]).click();else if(e.code==='Escape'||e.code==='KeyP')pause(false);else if((e.code==='Enter'||e.code==='Space')&&!e.repeat&&!(document.activeElement&&document.activeElement.tagName==='BUTTON')){const m={title:'bStart',dead:'dGo',win:'wDeep',bossCard:'bcGo',pause:'pGo',bin:'binGo',lift:'ltIn',name:'nmGo'}[S.mode];if(m){e.preventDefault();$(m).click()}else if(S.mode==='story'){e.preventDefault();$('stGo').firstElementChild.click()}}});
 addEventListener('keyup',e=>{const k=KEYS[e.code];if(k)in_[k]=0});
-const letGo=()=>{for(const k in in_)in_[k]=0;stick.on=false;sid=did=null;$('stick').hidden=true;pause(true)};addEventListener('blur',letGo);document.addEventListener('visibilitychange',()=>{if(document.hidden)letGo()});
+const letGo=()=>{for(const k in in_)in_[k]=0;stick.on=false;sid=did=null;$('stick').hidden=true;pause(true)};addEventListener('blur',letGo);document.addEventListener('visibilitychange',()=>{if(document.hidden)letGo();/* no music coming out of your pocket */if(Snd.c)(document.hidden?Snd.c.suspend():Snd.c.resume()).catch(()=>{})});
 
 function size(){cw=innerWidth;ch=innerHeight;dpr=Math.min(devicePixelRatio||1,2)*Q;W=Math.max(2,Math.round(cw*dpr));H=Math.max(2,Math.round(ch*dpr));view.width=scene.width=W;view.height=scene.height=H;unit=clamp(Math.min(cw/540,ch/540),.46,1.04);if(S.mode==='title')cam.z=unit}
 addEventListener('resize',size);
@@ -2927,7 +3025,7 @@ function frame(t){requestAnimationFrame(frame);const raw=Math.min(.25,(t-lt)/100
   if(S.mode==='play'||S.mode==='title'||S.mode==='dying'){acc+=dt*(S.mode==='dying'?.3:S.slowT>0?.35:1);let n=0;while(acc>=STEP&&n++<4){step(STEP);acc-=STEP;if(S.mode!=='play'&&S.mode!=='title'&&S.mode!=='dying')break}if(n>4)acc=0;
     if(S.mode==='dying'){S.dieT-=dt;if(S.dieT<=0)showDead()}
     if(S.mode==='play'&&S.pend>0&&!S.mo&&!(S.r&&S.r.leap)&&(S.phase==='run'||S.phase==='boss'))openCards()}
-  if(S.mode!=='play'&&S.mode!=='dying'&&S.mode!=='title')S.flash[3]*=Math.exp(-3*dt);engine(hyp(car.vx,car.vy),car.thr||0,car.slip||0,car.boost>0);hud();shopTick(dt);render();
+  if(S.mode!=='play'&&S.mode!=='dying'&&S.mode!=='title')S.flash[3]*=Math.exp(-3*dt);engine(hyp(car.vx,car.vy),car.thr||0,car.slip||0,car.boost>0);tune();hud();shopTick(dt);render();
   /* slower phones get fewer pixels, not fewer frames */
   ft+=(raw*1000-ft)*.05;if(!window.BT_KEEP&&!q0.stop&&S.mode==='play'&&ft>23&&t-qt>2200){qt=t;if(q0.ft&&ft>q0.ft*.88){Q=q0.Q;q0.stop=true}else if(Q>.5){q0.ft=ft;q0.Q=Q;Q=Math.max(.5,Q-.17)}size()}}
 
@@ -3183,7 +3281,7 @@ const nth=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
 function openBoard(from){sndStart();if(from){home=from;if(SITE&&(save.up.length||Date.now()-crewUp>20000))sync()}S.mode='board';const L=$('oList');L.textContent='';const A=ladder(),me=save.board[0];A.forEach((q,i)=>{const own=!q.rival,mt=!!q.mate,past=!own&&save.passed.includes(q.id),d=el('div','rk'+(mt?' mt':own?' me':past?' past':'')+(q===S.last?' new':'')),t=el('p');
     t.append(el('b','',mt?q.n:own?q.nm||'Clone '+q.c:q.n),el('span','',own?CARS[q.k].n+'. '+(q.pie?'Ate the pie.':q.by?'Killed by '+q.by+'.':'Went home.'):q.w));if(own&&q.w&&q.s)t.append(el('small','',q.w+', '+q.s+'% of the damage'));else if(!own&&!past)t.append(el('small','has','Get past for '+prizeText(RIVALS[RIVALS.findIndex(o=>o.id===q.id)].r).toLowerCase()));
     const s=own?null:RIDE[q.id]()[0];d.append(el('i','',i+1),own?chip(carArt(q.k,(q.c-1)%9,'',q.g||{g:0,b:0,w:0}),TRIPS[CARS[q.k].trip].c,-.5,150):chip(s,past?'#8f95a8':'#ffd84a'),t,el('u','',kmText(q.km)));L.append(d)});
-  $('oBest').textContent=me?'Your best is '+kmText(me.km)+', '+(A.indexOf(me)?nth(A.indexOf(me)+1)+' of '+A.length:'further than anyone')+'.':'You haven\u2019t been anywhere yet.';$('oRow').hidden=!SITE&&!HOME&&!(save.me&&save.me.n);$('oTell').hidden=!SITE;$('oName').hidden=!(save.me&&save.me.n);moveLink();const P=people(),n=save.me&&save.me.n,at=n?P.findIndex(q=>q.k===who(n)):-1,two=P.filter(q=>q.k).length>1;if(P.length>1&&at>=0)$('oBest').textContent=(two?n+' is ':'You\u2019re ')+nth(at+1)+' of '+P.length+(at?'':'. Nobody is ahead of '+(two?'them':'you'))+'. Best '+kmText(P[at].km)+'.';show('board');$('hud').hidden=true;const w=L.querySelector('.new')||L.querySelector('.me');L.scrollTop=w?Math.max(0,w.offsetTop-L.offsetTop-90):L.scrollHeight}
+  $('oBest').textContent=me?'Your best is '+kmText(me.km)+', '+(A.indexOf(me)?nth(A.indexOf(me)+1)+' of '+A.length:'further than anyone')+'.':'You haven\u2019t been anywhere yet.';$('oRow').hidden=!SITE&&!WEB&&!(save.me&&save.me.n);$('oTell').hidden=!SITE;$('oName').hidden=!(save.me&&save.me.n);moveLink();const P=people(),n=save.me&&save.me.n,at=n?P.findIndex(q=>q.k===who(n)):-1,two=P.filter(q=>q.k).length>1;if(P.length>1&&at>=0)$('oBest').textContent=(two?n+' is ':'You\u2019re ')+nth(at+1)+' of '+P.length+(at?'':'. Nobody is ahead of '+(two?'them':'you'))+'. Best '+kmText(P[at].km)+'.';show('board');$('hud').hidden=true;const w=L.querySelector('.new')||L.querySelector('.me');L.scrollTop=w?Math.max(0,w.offsetTop-L.offsetTop-90):L.scrollHeight}
 $('oBack').onclick=()=>goHome();
 
 /* ---------- Which way after a pie ---------- */
@@ -3224,7 +3322,7 @@ function wonIt(){S.mode='win';const n=save.slices.length,x=$('pieEye').getContex
   $('wBlink').textContent=S.got?(n>4?'That\u2019s all five. The pie itself would like a word.':LEFT[5-n]):'You already had this slice, so you ate it.';$('wStat').textContent=`${kmText(S.km)} so far, ${S.kills} flattened and ${S.coins} coins, counting ${30*S.depth} for the pie.`;$('wRide').textContent='';$('wRide').hidden=!S.bye;if(S.bye)$('wRide').append(byeCard(S.bye));hub();show('win');$('hud').hidden=true}
 /* ---------- The scoreboard: a name on every run, and your mates on the same board ---------- */
 /* only the website has the shared board. Everywhere else the names stay on this phone */
-const SITE=window.BT_SITE||null,HOME=window.BT_HOME||'';
+const SITE=window.BT_SITE||null,WEB=window.BT_HOME||'';
 let crew=[],crewUp=0,sending=false,resend=false;
 const rid=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(v=>'abcdefghijkmnpqrstuvwxyz23456789'[v%32]||'2').join('');
 const me=()=>{const m=save.me||(save.me={n:''});if(!m.id){m.id=rid(10);m.key=rid(24)}return m};
@@ -3280,7 +3378,7 @@ $('nmIn').oninput=()=>{nmOk();nmDraw()};$('nmGo').onclick=()=>{const n=tidy($('n
 $('nmIn').addEventListener('keydown',e=>{e.stopPropagation();const now=performance.now(),d=KEYS[e.code]||e.code==='KeyE';if(nmQ&&(now-nmQ.t<700||d&&now<nmQ.quiet)||e.repeat&&e.key.length===1){e.preventDefault();if(d&&nmQ)nmQ.quiet=now+400;return}if(e.key==='Enter')$('nmGo').click();else if(e.key==='Escape')$('nmNo').click()});
 
 /* bragging */
-async function brag(b){const q=save.me&&save.me.n&&bestAs(save.me.n)||save.board[0],t=q?'I got '+kmText(q.km)+' in '+CARS[q.k].n+(q.pie?' and ate the pie':q.by?' before '+q.by+' got me':'')+'. Beat that.':'Get in. There\u2019s a pie at the end of it.',url=SITE?SITE.url:HOME;try{if(navigator.share)await navigator.share({title:'Bad Trip',text:t,url});else{await navigator.clipboard.writeText(t+' '+url);b.textContent='Copied'}}catch(e){}}
+async function brag(b){const q=save.me&&save.me.n&&bestAs(save.me.n)||save.board[0],t=q?'I got '+kmText(q.km)+' in '+CARS[q.k].n+(q.pie?' and ate the pie':q.by?' before '+q.by+' got me':'')+'. Beat that.':'Get in. There\u2019s a pie at the end of it.',url=SITE?SITE.url:WEB;try{if(navigator.share)await navigator.share({title:'Bad Trip',text:t,url});else{await navigator.clipboard.writeText(t+' '+url);b.textContent='Copied'}}catch(e){}}
 $('oTell').onclick=e=>brag(e.currentTarget);$('oName').onclick=()=>askName(()=>openBoard(),bestAs(me().n),true);
 
 /* ---------- Taking your progress to the website ---------- */
@@ -3289,7 +3387,7 @@ const pipe=async(a,T,k)=>new Uint8Array(await new Response(new Blob([a]).stream(
 async function packSave(){const o={...save,board:save.board.slice(0,12),nick:save.me&&save.me.n||''};for(const k of['me','up','sent','unsent','live','noName'])delete o[k];const a=new TextEncoder().encode(JSON.stringify(o));try{return'z'+b64(await pipe(a,CompressionStream,'deflate-raw'))}catch(e){return'j'+b64(a)}}
 async function openSave(t){const a=un64(t.slice(1)),o=JSON.parse(new TextDecoder().decode(t[0]==='z'?await pipe(a,DecompressionStream,'deflate-raw'):a));if(!o||typeof o!=='object'||!Array.isArray(o.own)||!o.own.every(k=>CARS[k])||!(o.clone>0))throw 0;return o}
 /* the button to go over is a real link, so the phone treats it like one */
-async function moveLink(){const a=$('oMove');a.hidden=!HOME||!!SITE;if(a.hidden)return;a.href=HOME+'/#p='+await packSave()}
+async function moveLink(){const a=$('oMove');a.hidden=!WEB||!!SITE;if(a.hidden)return;a.href=WEB+'/#p='+await packSave()}
 /* turning up with progress in the link */
 async function takeOver(){const m=/^#p=(.+)$/.exec(location.hash);if(!m||!SITE)return;history.replaceState(null,'',location.pathname);let o;try{o=await openSave(m[1])}catch(e){return}
   const use=()=>{const keep={me:save.me,up:save.up,sent:save.sent};for(const k in save)delete save[k];Object.assign(save,DEF(),o,keep);if(!me().n)me().n=tidy(o.nick);delete save.nick;const then=()=>{toTitle();$('tLine').textContent='You made it. Your stuff came with you.'};if(save.board[0]&&!me().n)askName(then,save.board[0]);else{catchUp();sync();then()}};

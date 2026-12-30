@@ -91,7 +91,7 @@ const TUNES=[{bpm:114,r:41.2,b:[0,-9,0,0,-9,4,0,-9,0,-9,0,1,-9,0,7,5],s:[0,1,4,5
   {bpm:128,r:55,b:[0,0,-9,0,4,-9,4,-9,5,5,-9,5,7,-9,7,-9],s:[0,2,4,7,9,12,14,16,19,21],l:'square',o:12,p:.26,four:1},
   {bpm:94,r:36.7,b:[0,-9,-9,0,-9,-9,3,-9,0,-9,-9,0,-9,1,-9,-9],s:[0,2,3,5,7,8,11,12,14,15],l:'sine',o:8,p:.12,v:2.6,organ:1},
   {bpm:134,r:43.65,b:[0,0,0,1,0,0,0,-9,0,0,0,1,6,6,1,-9],s:[0,1,4,6,7,10,12,13,16,18],l:'sawtooth',o:16,p:.42,v:.6,four:1}];
-function band(){const c=Snd.c;if(!c||c.state!=='running')return;if(!Snd.play){Snd.next=c.currentTime+.08;return}
+function band(){const c=Snd.c;if(!c||c.state!=='running')return;if(!Snd.play||songOk()){Snd.next=c.currentTime+.08;return}
   if(Snd.next<c.currentTime-.3)Snd.next=c.currentTime+.05;
   while(Snd.next<c.currentTime+.17){const Z=TUNES[S.world||0],s=Snd.step%16,bar=Snd.step>>4,at=Math.max(0,Snd.next-c.currentTime),bpm=Z.bpm+(Snd.boss?22:0),root=Z.r*(bar%8>5?Math.pow(2,1/12):1);
     if(Z.four?s%4===0:s===0||s===8||s===6&&bar%2||Snd.boss&&s===14){tone(135,38,.2,'sine',.36,at)}

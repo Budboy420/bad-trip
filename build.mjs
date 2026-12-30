@@ -3,7 +3,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 
-const NEED = ['index.html', 'art.js', 'fonts.css', 'preview.jpg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest'];
+const NEED = ['index.html', 'art.js', 'fonts.css', 'preview.jpg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest', 'music/songs.json', 'music/pie/00.mp3'];
 const missing = () => NEED.filter((f) => !existsSync('public/' + f));
 
 /* every file in a .tar: a 512 byte label, then the file padded out to the next 512 */
@@ -33,10 +33,9 @@ async function download(url, tries = 5) {
 if (missing().length) {
   const { repo, commit, from } = JSON.parse(readFileSync('game.json', 'utf8'));
   if (!/^[0-9a-f]{40}$/.test(commit)) throw new Error('game.json needs the full commit id');
-  mkdirSync('public', { recursive: true });
   for (const f of untar(gunzipSync(await download((from || 'https://codeload.github.com') + '/' + repo + '/tar.gz/' + commit)))) {
-    const m = /^[^/]+\/public\/([\w.-]+)$/.exec(f.name);
-    if (m && NEED.includes(m[1])) writeFileSync('public/' + m[1], f.body);
+    const m = /^[^/]+\/(public\/(?:[\w-]+\/)*)([\w-][\w.-]*)$/.exec(f.name);
+    if (m) { mkdirSync(m[1], { recursive: true }); writeFileSync(m[1] + m[2], f.body); }
   }
 }
 if (missing().length) throw new Error('Missing from public/: ' + missing().join(', '));

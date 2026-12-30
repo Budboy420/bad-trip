@@ -96,7 +96,7 @@ $('dGo').onclick=()=>begin(false);$('dBoss').onclick=()=>begin(true);$('wDeep').
 $('pKick').onclick=()=>{kickOut();$('pKick').hidden=true;sfx.thunk()};$('pGo').onclick=()=>pause(false);$('pAgain').onclick=()=>endRun(logRun(''),()=>begin(false));$('pNum').onclick=()=>{save.nums=!save.nums;store();numLbl()};$('bPause').onclick=()=>pause(true);
 const numLbl=()=>{$('pNum').textContent=save.nums?'Numbers are on':'Numbers are off';$('pNum').setAttribute('aria-pressed',save.nums)};numLbl();
 const sndLbl=()=>{for(const b of document.querySelectorAll('.snd')){b.setAttribute('aria-pressed',Snd.on);b.classList.toggle('off',!Snd.on)}$('pSnd').textContent=Snd.on?'Sound is on':'Sound is off'};
-for(const b of document.querySelectorAll('.snd'))b.onclick=()=>{sndStart();sndOn(!Snd.on);sndLbl()};sndLbl();
+for(const b of document.querySelectorAll('.snd'))b.onclick=()=>{/* the first tap wakes it up, after that it is an on and off switch */const cold=b.id==='tSnd'&&Snd.on&&!(Snd.c&&Snd.c.state==='running');sndStart();if(!cold)sndOn(!Snd.on);sndLbl()};sndLbl();
 $('how').textContent=touchy?'Left thumb steers. Hold the right side to slide, let go to boost. Kills charge up your big move.':'Arrow keys or WASD to drive. Hold space to slide, let go to boost. Kills charge up your big move, and E sets it off.';
 
 /* thumbs: left side steers, right side slides, a drag anywhere steers */
@@ -117,7 +117,7 @@ addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=
   if(S.mode==='cards'||S.mode==='fork'){const n=+e.key;if(n>=1&&n<=4){const b=$(S.mode==='fork'?'fGo':'deal').children[n-1];if(b)b.click()}}
   else if(e.code==='Escape'&&BACKS[S.mode])$(BACKS[S.mode]).click();else if(e.code==='Escape'||e.code==='KeyP')pause(false);else if((e.code==='Enter'||e.code==='Space')&&!e.repeat&&!(document.activeElement&&document.activeElement.tagName==='BUTTON')){const m={title:'bStart',dead:'dGo',win:'wDeep',bossCard:'bcGo',pause:'pGo',bin:'binGo',lift:'ltIn',name:'nmGo'}[S.mode];if(m){e.preventDefault();$(m).click()}else if(S.mode==='story'){e.preventDefault();$('stGo').firstElementChild.click()}}});
 addEventListener('keyup',e=>{const k=KEYS[e.code];if(k)in_[k]=0});
-const letGo=()=>{for(const k in in_)in_[k]=0;stick.on=false;sid=did=null;$('stick').hidden=true;pause(true)};addEventListener('blur',letGo);document.addEventListener('visibilitychange',()=>{if(document.hidden)letGo()});
+const letGo=()=>{for(const k in in_)in_[k]=0;stick.on=false;sid=did=null;$('stick').hidden=true;pause(true)};addEventListener('blur',letGo);document.addEventListener('visibilitychange',()=>{if(document.hidden)letGo();/* no music coming out of your pocket */if(Snd.c)(document.hidden?Snd.c.suspend():Snd.c.resume()).catch(()=>{})});
 
 function size(){cw=innerWidth;ch=innerHeight;dpr=Math.min(devicePixelRatio||1,2)*Q;W=Math.max(2,Math.round(cw*dpr));H=Math.max(2,Math.round(ch*dpr));view.width=scene.width=W;view.height=scene.height=H;unit=clamp(Math.min(cw/540,ch/540),.46,1.04);if(S.mode==='title')cam.z=unit}
 addEventListener('resize',size);
@@ -135,7 +135,7 @@ function frame(t){requestAnimationFrame(frame);const raw=Math.min(.25,(t-lt)/100
   if(S.mode==='play'||S.mode==='title'||S.mode==='dying'){acc+=dt*(S.mode==='dying'?.3:S.slowT>0?.35:1);let n=0;while(acc>=STEP&&n++<4){step(STEP);acc-=STEP;if(S.mode!=='play'&&S.mode!=='title'&&S.mode!=='dying')break}if(n>4)acc=0;
     if(S.mode==='dying'){S.dieT-=dt;if(S.dieT<=0)showDead()}
     if(S.mode==='play'&&S.pend>0&&!S.mo&&!(S.r&&S.r.leap)&&(S.phase==='run'||S.phase==='boss'))openCards()}
-  if(S.mode!=='play'&&S.mode!=='dying'&&S.mode!=='title')S.flash[3]*=Math.exp(-3*dt);engine(hyp(car.vx,car.vy),car.thr||0,car.slip||0,car.boost>0);hud();shopTick(dt);render();
+  if(S.mode!=='play'&&S.mode!=='dying'&&S.mode!=='title')S.flash[3]*=Math.exp(-3*dt);engine(hyp(car.vx,car.vy),car.thr||0,car.slip||0,car.boost>0);tune();hud();shopTick(dt);render();
   /* slower phones get fewer pixels, not fewer frames */
   ft+=(raw*1000-ft)*.05;if(!window.BT_KEEP&&!q0.stop&&S.mode==='play'&&ft>23&&t-qt>2200){qt=t;if(q0.ft&&ft>q0.ft*.88){Q=q0.Q;q0.stop=true}else if(Q>.5){q0.ft=ft;q0.Q=Q;Q=Math.max(.5,Q-.17)}size()}}
 

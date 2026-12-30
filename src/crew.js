@@ -1,6 +1,6 @@
 /* ---------- The scoreboard: a name on every run, and your mates on the same board ---------- */
 /* only the website has the shared board. Everywhere else the names stay on this phone */
-const SITE=window.BT_SITE||null,HOME=window.BT_HOME||'';
+const SITE=window.BT_SITE||null,WEB=window.BT_HOME||'';
 let crew=[],crewUp=0,sending=false,resend=false;
 const rid=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(v=>'abcdefghijkmnpqrstuvwxyz23456789'[v%32]||'2').join('');
 const me=()=>{const m=save.me||(save.me={n:''});if(!m.id){m.id=rid(10);m.key=rid(24)}return m};
@@ -56,7 +56,7 @@ $('nmIn').oninput=()=>{nmOk();nmDraw()};$('nmGo').onclick=()=>{const n=tidy($('n
 $('nmIn').addEventListener('keydown',e=>{e.stopPropagation();const now=performance.now(),d=KEYS[e.code]||e.code==='KeyE';if(nmQ&&(now-nmQ.t<700||d&&now<nmQ.quiet)||e.repeat&&e.key.length===1){e.preventDefault();if(d&&nmQ)nmQ.quiet=now+400;return}if(e.key==='Enter')$('nmGo').click();else if(e.key==='Escape')$('nmNo').click()});
 
 /* bragging */
-async function brag(b){const q=save.me&&save.me.n&&bestAs(save.me.n)||save.board[0],t=q?'I got '+kmText(q.km)+' in '+CARS[q.k].n+(q.pie?' and ate the pie':q.by?' before '+q.by+' got me':'')+'. Beat that.':'Get in. There\u2019s a pie at the end of it.',url=SITE?SITE.url:HOME;try{if(navigator.share)await navigator.share({title:'Bad Trip',text:t,url});else{await navigator.clipboard.writeText(t+' '+url);b.textContent='Copied'}}catch(e){}}
+async function brag(b){const q=save.me&&save.me.n&&bestAs(save.me.n)||save.board[0],t=q?'I got '+kmText(q.km)+' in '+CARS[q.k].n+(q.pie?' and ate the pie':q.by?' before '+q.by+' got me':'')+'. Beat that.':'Get in. There\u2019s a pie at the end of it.',url=SITE?SITE.url:WEB;try{if(navigator.share)await navigator.share({title:'Bad Trip',text:t,url});else{await navigator.clipboard.writeText(t+' '+url);b.textContent='Copied'}}catch(e){}}
 $('oTell').onclick=e=>brag(e.currentTarget);$('oName').onclick=()=>askName(()=>openBoard(),bestAs(me().n),true);
 
 /* ---------- Taking your progress to the website ---------- */
@@ -65,7 +65,7 @@ const pipe=async(a,T,k)=>new Uint8Array(await new Response(new Blob([a]).stream(
 async function packSave(){const o={...save,board:save.board.slice(0,12),nick:save.me&&save.me.n||''};for(const k of['me','up','sent','unsent','live','noName'])delete o[k];const a=new TextEncoder().encode(JSON.stringify(o));try{return'z'+b64(await pipe(a,CompressionStream,'deflate-raw'))}catch(e){return'j'+b64(a)}}
 async function openSave(t){const a=un64(t.slice(1)),o=JSON.parse(new TextDecoder().decode(t[0]==='z'?await pipe(a,DecompressionStream,'deflate-raw'):a));if(!o||typeof o!=='object'||!Array.isArray(o.own)||!o.own.every(k=>CARS[k])||!(o.clone>0))throw 0;return o}
 /* the button to go over is a real link, so the phone treats it like one */
-async function moveLink(){const a=$('oMove');a.hidden=!HOME||!!SITE;if(a.hidden)return;a.href=HOME+'/#p='+await packSave()}
+async function moveLink(){const a=$('oMove');a.hidden=!WEB||!!SITE;if(a.hidden)return;a.href=WEB+'/#p='+await packSave()}
 /* turning up with progress in the link */
 async function takeOver(){const m=/^#p=(.+)$/.exec(location.hash);if(!m||!SITE)return;history.replaceState(null,'',location.pathname);let o;try{o=await openSave(m[1])}catch(e){return}
   const use=()=>{const keep={me:save.me,up:save.up,sent:save.sent};for(const k in save)delete save[k];Object.assign(save,DEF(),o,keep);if(!me().n)me().n=tidy(o.nick);delete save.nick;const then=()=>{toTitle();$('tLine').textContent='You made it. Your stuff came with you.'};if(save.board[0]&&!me().n)askName(then,save.board[0]);else{catchUp();sync();then()}};

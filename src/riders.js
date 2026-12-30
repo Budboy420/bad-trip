@@ -101,17 +101,17 @@ function liftPic(id){const c=$('ltPic'),x=c.getContext('2d'),w=S.world||0,Q=[['#
   if(S.r){const h=riderPic(S.r.id,0,2);x.drawImage(h,600,190,h.ww*1.5,h.wh*1.5)}x.restore();c.setAttribute('aria-label',r.n+', with a thumb out at the side of the road')}
 
 /* ---------- Along for the ride ---------- */
-const mood=v=>{const r=S.r;if(r&&r.id!=='kevin')r.m=clamp(r.m+v,0,1)};
+const cheer=v=>{const r=S.r;if(r&&r.id!=='kevin')r.m=clamp(r.m+v,0,1)};
 /* the part each one plays, a tick at a time */
 const FEEL={
-  nana(r,dt){if(car.boost>0){mood(-.19*dt);if(r.m<.55&&every('oi',5200))tell('nana',pick(RIDERS.nana.oi),2.4)}else{mood(.038*dt);heal(car.max*(.0075+.003*r.lv)*dt)}},
+  nana(r,dt){if(car.boost>0){cheer(-.19*dt);if(r.m<.55&&every('oi',5200))tell('nana',pick(RIDERS.nana.oi),2.4)}else{cheer(.038*dt);heal(car.max*(.0075+.003*r.lv)*dt)}},
   darren(r,dt){const b=r.bet;if(!b){r.k-=dt;if(r.k<=0&&r.m>.02&&S.phase==='run'&&bossAt()-S.clock>20)newBet(r);return}b.l-=dt;if(b.k==='slide')b.p=Math.max(b.p,car.holdT);if(b.p>=b.n&&b.k!=='clean')return betOver(r,1);if(b.l<=0)betOver(r,b.k==='clean')},
   kevin(){},
-  elf(r,dt){mood((car.drifting?.16:-.03)*dt);r.k-=dt;if(r.k<=0){r.k=swapGun()?ridNum('elf',r.lv):8}},
-  barry(r,dt){mood(.007*dt)},
-  you(r,dt){mood(-.012*dt)},
-  barbara(r,dt){mood(.013*dt);r.k-=dt;if(r.k<=0){r.k=[13,11.5,10,8.5][r.lv]*rnd(.85,1.15);suitcase()}},
-  tall(r,dt){mood((S.chainT>S.t?.022:-.05)*dt)}};
+  elf(r,dt){cheer((car.drifting?.16:-.03)*dt);r.k-=dt;if(r.k<=0){r.k=swapGun()?ridNum('elf',r.lv):8}},
+  barry(r,dt){cheer(.007*dt)},
+  you(r,dt){cheer(-.012*dt)},
+  barbara(r,dt){cheer(.013*dt);r.k-=dt;if(r.k<=0){r.k=[13,11.5,10,8.5][r.lv]*rnd(.85,1.15);suitcase()}},
+  tall(r,dt){cheer((S.chainT>S.t?.022:-.05)*dt)}};
 /* what happens when they have had enough of you */
 const MAD={
   nana(){car.boost=0;car.charge=0;car.vx*=.35;car.vy*=.35;hurtCar(6,RIDERS.nana.by);pop('Handbag!',car.x,car.y-60,'#cdb8ff',40);sfx.slap()},
@@ -124,7 +124,7 @@ const MAD={
 const BETS=[{k:'kill',s:18,n:()=>Math.max(8,Math.round(S.kr*18*1.25)),t:n=>'Bet you can\u2019t flatten '+n+' in 18 seconds.',h:b=>`${b.p} of ${b.n} flattened`},{k:'slide',s:13,n:()=>2,t:()=>'Bet you can\u2019t hold a slide for 2 seconds.',h:()=>'Slide for 2 seconds'},
   {k:'clean',s:14,n:()=>1,t:()=>'Bet you can\u2019t go 14 seconds without getting hit.',h:()=>'Don\u2019t get hit'},{k:'boost',s:15,n:()=>4,t:()=>'Bet you can\u2019t boost 4 times in 15 seconds.',h:b=>`${b.p} of 4 boosts`},{k:'goo',s:13,n:()=>Math.max(14,Math.round(S.kr*17)),t:n=>'Bet you can\u2019t grab '+n+' bits of goo in 13 seconds.',h:b=>`${b.p} of ${b.n} goo`}];
 function newBet(r){let B=pick(BETS);if(B.k===r.lk)B=pick(BETS);r.lk=B.k;const n=B.n();r.bet={k:B.k,n,p:0,l:B.s,s:B.s,h:B.h};tell('darren',B.t(n),5);sfx.msg()}
-function betOver(r,won){const v=6+4*r.lv+3*S.depth;r.bet=null;r.k=rnd(7,11);if(won){spill(car.x,car.y-20,Math.min(24,v));mood(-.2);sfx.cash();pop('Darren owes you '+v,car.x,car.y-70,'#ffd84a',32)}else{const c=Math.min(save.coins,4+S.depth);save.coins-=c;S.coins=Math.max(0,S.coins-c);mood(.26);sfx.lose();pop(c?'You owe Darren '+c:'You owe Darren',car.x,car.y-70,'#ff8a4a',30)}tell('darren',pick(RIDERS.darren[won?'win':'lose']),2.6)}
+function betOver(r,won){const v=6+4*r.lv+3*S.depth;r.bet=null;r.k=rnd(7,11);if(won){spill(car.x,car.y-20,Math.min(24,v));cheer(-.2);sfx.cash();pop('Darren owes you '+v,car.x,car.y-70,'#ffd84a',32)}else{const c=Math.min(save.coins,4+S.depth);save.coins-=c;S.coins=Math.max(0,S.coins-c);cheer(.26);sfx.lose();pop(c?'You owe Darren '+c:'You owe Darren',car.x,car.y-70,'#ff8a4a',30)}tell('darren',pick(RIDERS.darren[won?'win':'lose']),2.6)}
 const bet=(k,n=1)=>{const r=S.r;if(!r||!r.bet||r.bet.k!==k)return;if(k==='clean')betOver(r,0);else r.bet.p+=n};
 /* take a weapon off the car without a trace */
 function unbolt(k){up[k]=0;delete over[k];if(k==='pigeon'){mates=mates.filter(m=>m.k);arch=null}if(k==='ball')car.wb=null;if(k==='ufo')car.ufo=null}
@@ -133,10 +133,10 @@ function suitcase(){const p=local(geo.tail-26,0),q=R();for(let i=0;i<6;i++)parts
   if(q<.27){pies.push({x:p[0],y:p[1],t:0});t='Somebody\u2019s lunch'}else if(q<.55){spill(p[0],p[1],4+S.depth);t='Loose change'}else if(q<.8){for(let i=0;i<9;i++)goos.push({x:p[0],y:p[1],vx:rnd(-220,220),vy:rnd(-220,220),t:0});t='Jam'}else{burst(p[0],p[1],1.5);for(const e of foes)if(hyp(e.x-p[0],e.y-p[1])<190)smash(e,1.1);t='Fireworks'}pop(t,p[0],p[1]-34,'#fff1d0',26);sfx.plop()}
 /* hooks: a kill, a hit, a pie. The last one says how much good the pie did you */
 function rideKill(e){S.kr+=1/12;const r=S.r;if(!r||e.k==='hh')return;bet('kill');if(r.id==='kevin'){if(r.n<r.need&&++r.n>=r.need){r.m=1;tell('kevin',RIDERS.kevin.done);sfx.win()}else r.m=Math.max(r.m,.12+.36*r.n/r.need);if(R()<.3+.12*r.lv){fires.push({x:e.x,y:e.y,l:2.2,m:2.9,d:Math.max(18,e.max*.42),ph:R()*9,src:'perk'});if(fires.length>170)fires.shift()}}}
-function rideHurt(){bet('clean');const r=S.r;if(r&&r.id==='barbara'){mood(-.25);if(r.m>0&&every('glare',3500))pop('Barbara saw that',car.x,car.y-62,'#fdf3dc',26)}}
+function rideHurt(){bet('clean');const r=S.r;if(r&&r.id==='barbara'){cheer(-.25);if(r.m>0&&every('glare',3500))pop('Barbara saw that',car.x,car.y-62,'#fdf3dc',26)}}
 /* true if he pulled you out of the way */
 function rideDodge(){const r=S.r;if(!r||r.id!=='you'||r.out||R()>1/ridNum('you',r.lv))return false;const c=car,s=pick([-1,1]);c.vx+=-Math.sin(c.a)*s*380;c.vy+=Math.cos(c.a)*s*380;c.inv=.55;sfx.whip();pop(pick(RIDERS.you.dodge),c.x,c.y-52,'#ffb05a',30);return true}
-function ridePie(n){const r=S.r;if(!r||r.out)return n;if(r.id==='you'){mood(.34);sfx.chomp();pop(pick(['Mine','Ta','That one\u2019s his']),car.x,car.y-52,'#ffb05a',28);return 0}if(r.id==='barry'){mood(-.2);tell('barry',pick(RIDERS.barry.ate),2.6)}return n}
+function ridePie(n){const r=S.r;if(!r||r.out)return n;if(r.id==='you'){cheer(.34);sfx.chomp();pop(pick(['Mine','Ta','That one\u2019s his']),car.x,car.y-52,'#ffb05a',28);return 0}if(r.id==='barry'){cheer(-.2);tell('barry',pick(RIDERS.barry.ate),2.6)}return n}
 const pieOdds=()=>S.r&&S.r.id==='barry'&&!S.r.out?3+.7*S.r.lv:1;
 /* nearly dead counts as dead */
 const rideReap=()=>S.r&&S.r.id==='tall'&&!S.r.out?.22+.05*S.r.lv:0;

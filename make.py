@@ -7,7 +7,7 @@ SRC, OUT = os.path.join(HERE, 'src'), os.path.join(HERE, 'public')
 URL = 'https://bad-trip-game.vercel.app'
 ABOUT = 'All you wanted was a pie. A free car game about demons, space wizards and a very long Thursday.'
 # The order matters: everything ends up in one script
-PARTS = '''data sound sprites cars rigs ground game weapons arsenal trips toys dragon art2 art3 art4 beings titans
+PARTS = '''data sound tunes sprites cars rigs ground game weapons arsenal trips toys dragon art2 art3 art4 beings titans
 riders moves draw draw2 riderart ui shop story home crew'''.split()
 
 
