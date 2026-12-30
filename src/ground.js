@@ -144,9 +144,19 @@ if(gl){const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compi
   gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true)}
 else flat=view.getContext('2d');
+/* for phones with no WebGL: the same roads, painted the plain way */
+const PLAIN=[['#2f7d4e','#3c9159','#33324d','#f4ecd2'],['#4a9a3c','#62b04a','#7a5f45','#e8d9a8'],['#f29ac4','#ffb9d9','#8a5a7d','#fff6fb'],['#241c48','#33285f','#15122c','#8a7fd0'],['#1f1a5a','#2c2580','#0f0c30','#25f4ee']];
+function plain(f){const c=flat,k=view.width/f.ew,x0=f.cx-f.ew/2,y0=f.cy-f.eh/2,x1=x0+f.ew,y1=y0+f.eh,Q=PLAIN[f.world||0];
+  c.setTransform(1,0,0,1,0,0);c.fillStyle=Q[0];c.fillRect(0,0,view.width,view.height);c.setTransform(k,0,0,k,-x0*k,-y0*k);
+  c.fillStyle=Q[1];for(let i=Math.floor(x0/420)-1;i<=x1/420+1;i++)for(let j=Math.floor(y0/420)-1;j<=y1/420+1;j++){const a=Math.abs(Math.sin(i*12.9+j*78.2)*43758.5)%1,b=Math.abs(Math.sin(i*39.3+j*11.1)*24634.6)%1;c.beginPath();c.ellipse((i+a)*420,(j+b)*420,90+110*b,60+90*a,a*3,0,TAU);c.fill()}
+  c.beginPath();for(let n=Math.floor((x0-400)/RL);n<=(x1+400)/RL;n++)for(let y=y0-90,s=1;y<y1+160;y+=70,s=0)c[s?'moveTo':'lineTo'](n*RL+wobX(y),y);
+  for(let m=Math.floor((y0-400)/RM);m<=(y1+400)/RM;m++)for(let x=x0-90,s=1;x<x1+160;x+=70,s=0)c[s?'moveTo':'lineTo'](x,m*RM+wobY(x));
+  c.lineJoin='round';c.lineWidth=ROAD*2+16;c.strokeStyle=INK;c.stroke();c.lineWidth=ROAD*2;c.strokeStyle=Q[2];c.stroke();c.lineWidth=9;c.strokeStyle=Q[3];c.setLineDash([64,72]);c.stroke();c.setLineDash([]);
+  c.setTransform(1,0,0,1,0,0);if(f.amb<1){c.fillStyle=`rgba(8,6,30,${((1-f.amb)*.62).toFixed(2)})`;c.fillRect(0,0,view.width,view.height)}
+  c.drawImage(scene,0,0);const F=f.flash;if(F&&F[3]>.01){c.fillStyle=`rgba(${F.slice(0,3).map(v=>Math.round(v*255)).join()},${F[3].toFixed(2)})`;c.fillRect(0,0,view.width,view.height)}}
 /* paints the finished frame: f holds camera, melt, light and effects */
 function present(f){
-  if(!gl){flat.fillStyle='#1c3a33';flat.fillRect(0,0,view.width,view.height);flat.drawImage(scene,0,0);return}
+  if(!gl)return plain(f);
   gl.viewport(0,0,view.width,view.height);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,scene);
   gl.uniform2f(U.cam,f.cx,f.cy);gl.uniform2f(U.ext,f.ew,f.eh);gl.uniform2f(U.res,view.width,view.height);
   gl.uniform1f(U.T,f.t);gl.uniform1f(U.melt,f.melt);gl.uniform1f(U.amb,f.amb);gl.uniform1f(U.px,f.ew/view.width);gl.uniform1f(U.split,f.split);gl.uniform1f(U.world,f.world||0);

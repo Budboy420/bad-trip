@@ -5,7 +5,7 @@
 <title>Bad Trip</title>
 <meta name="description" content="All you wanted was a pie. A free car game about demons, space wizards and a very long Thursday.">
 <meta property="og:type" content="website"><meta property="og:title" content="Bad Trip"><meta property="og:description" content="All you wanted was a pie. A free car game about demons, space wizards and a very long Thursday."><meta property="og:url" content="https://bad-trip-game.vercel.app/"><meta property="og:image" content="https://bad-trip-game.vercel.app/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#14162a"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Bad Trip">
+<meta name="theme-color" content="#14162a"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Bad Trip">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="fonts.css">
 <style>
@@ -321,6 +321,7 @@ body:has(#seat:not([hidden])) #say{top:203px}
 @media (max-height:660px) and (min-height:621px) and (max-aspect-ratio:5/4){#deal.four{gap:9px!important}#deal.four .card{padding:3px 9px 4px 6px!important}#cards:has(.four){gap:6px;padding-block:5px}#cards:has(.four) h2{font-size:23px}}
 @media (max-height:350px) and (min-aspect-ratio:5/4){#cards:has(.four){gap:4px;padding-block:4px}#deal.four .card{padding:5px 7px!important;font-size:14.5px!important;line-height:1.02}}
 @media (max-width:360px) and (max-height:600px){#pause .quiet-b{font-size:13.5px!important;padding:2px 6px!important;min-height:34px!important}#pause .row{gap:4px!important}#pause h2.drip{font-size:34px!important}#pause{gap:5px!important}}
+@media (min-width:481px) and (max-width:760px) and (max-height:960px) and (max-aspect-ratio:5/4){#title{gap:6px}#title h1{font-size:min(24vw,13.5vh)}#mutant{width:min(66vw,37vh)}#title .go{gap:9px}}
 @media (max-width:340px) and (max-aspect-ratio:5/4){#title h1{font-size:min(22vw,11.5vh)}#mutant{width:min(66vw,30vh)}#title .go{gap:7px}}
 @media (max-height:430px) and (min-aspect-ratio:5/4){#dead{gap:3px 20px;padding-block:6px}#dead #vat{width:min(100%,220px)!important}}
 @media (max-height:350px) and (min-aspect-ratio:5/4){#dead #vat{width:min(100%,170px)!important}#dead p{font-size:15px!important;line-height:1.1}#dead h2.drip{font-size:36px}#dead .box{padding:4px 10px 6px}#dead .hub canvas{width:26px;height:26px}#title h1{font-size:min(23vh,13vw)}}
@@ -1148,9 +1149,19 @@ if(gl){const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compi
   gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true)}
 else flat=view.getContext('2d');
+/* for phones with no WebGL: the same roads, painted the plain way */
+const PLAIN=[['#2f7d4e','#3c9159','#33324d','#f4ecd2'],['#4a9a3c','#62b04a','#7a5f45','#e8d9a8'],['#f29ac4','#ffb9d9','#8a5a7d','#fff6fb'],['#241c48','#33285f','#15122c','#8a7fd0'],['#1f1a5a','#2c2580','#0f0c30','#25f4ee']];
+function plain(f){const c=flat,k=view.width/f.ew,x0=f.cx-f.ew/2,y0=f.cy-f.eh/2,x1=x0+f.ew,y1=y0+f.eh,Q=PLAIN[f.world||0];
+  c.setTransform(1,0,0,1,0,0);c.fillStyle=Q[0];c.fillRect(0,0,view.width,view.height);c.setTransform(k,0,0,k,-x0*k,-y0*k);
+  c.fillStyle=Q[1];for(let i=Math.floor(x0/420)-1;i<=x1/420+1;i++)for(let j=Math.floor(y0/420)-1;j<=y1/420+1;j++){const a=Math.abs(Math.sin(i*12.9+j*78.2)*43758.5)%1,b=Math.abs(Math.sin(i*39.3+j*11.1)*24634.6)%1;c.beginPath();c.ellipse((i+a)*420,(j+b)*420,90+110*b,60+90*a,a*3,0,TAU);c.fill()}
+  c.beginPath();for(let n=Math.floor((x0-400)/RL);n<=(x1+400)/RL;n++)for(let y=y0-90,s=1;y<y1+160;y+=70,s=0)c[s?'moveTo':'lineTo'](n*RL+wobX(y),y);
+  for(let m=Math.floor((y0-400)/RM);m<=(y1+400)/RM;m++)for(let x=x0-90,s=1;x<x1+160;x+=70,s=0)c[s?'moveTo':'lineTo'](x,m*RM+wobY(x));
+  c.lineJoin='round';c.lineWidth=ROAD*2+16;c.strokeStyle=INK;c.stroke();c.lineWidth=ROAD*2;c.strokeStyle=Q[2];c.stroke();c.lineWidth=9;c.strokeStyle=Q[3];c.setLineDash([64,72]);c.stroke();c.setLineDash([]);
+  c.setTransform(1,0,0,1,0,0);if(f.amb<1){c.fillStyle=`rgba(8,6,30,${((1-f.amb)*.62).toFixed(2)})`;c.fillRect(0,0,view.width,view.height)}
+  c.drawImage(scene,0,0);const F=f.flash;if(F&&F[3]>.01){c.fillStyle=`rgba(${F.slice(0,3).map(v=>Math.round(v*255)).join()},${F[3].toFixed(2)})`;c.fillRect(0,0,view.width,view.height)}}
 /* paints the finished frame: f holds camera, melt, light and effects */
 function present(f){
-  if(!gl){flat.fillStyle='#1c3a33';flat.fillRect(0,0,view.width,view.height);flat.drawImage(scene,0,0);return}
+  if(!gl)return plain(f);
   gl.viewport(0,0,view.width,view.height);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,scene);
   gl.uniform2f(U.cam,f.cx,f.cy);gl.uniform2f(U.ext,f.ew,f.eh);gl.uniform2f(U.res,view.width,view.height);
   gl.uniform1f(U.T,f.t);gl.uniform1f(U.melt,f.melt);gl.uniform1f(U.amb,f.amb);gl.uniform1f(U.px,f.ew/view.width);gl.uniform1f(U.split,f.split);gl.uniform1f(U.world,f.world||0);
@@ -2834,11 +2845,12 @@ const turned=k=>{over[k]=(over[k]||0)+1;const f=facts(k);over[k]--;return f};
 function take(k){if(S.mode!=='cards'||performance.now()-S.dealT<400)return;const w=WEAPONS[k];give(k);S.pend--;const fin=up[k]>3;fin?sfx.final():sfx.pick();
   if(S.pend>0&&!fin){openCards();return}hideAll();S.mode='play';car.inv=Math.max(car.inv,1.1);wave(car.x,car.y,fin?44:16);S.flash=[...rgb(w?FAM[w.f]:FAM.part),fin?.8:.35];if(fin){S.shake=12;banner(wName(k),w.fd)}}
 
+let deadLine=null;
 function showDead(){const walk=rideDied();
-  const q=logRun(S.by),A=ladder(),i=A.indexOf(q),up1=[...A].reverse().find(o=>o.mate&&o.km>q.km)||[...A].reverse().find(o=>o!==q&&o.km>q.km),t=S.past+S.clock;if(t>save.best)save.best=t;endWeird();save.clone++;save.seen=true;store();
+  const q=logRun(S.by),A=ladder(),i=A.indexOf(q),t=S.past+S.clock;if(t>save.best)save.best=t;endWeird();save.clone++;save.seen=true;store();
   S.mode='dead';const old=S.defect;const at=WEAPONS[CARS[save.car].start].m;do S.defect=pick(DEFECTS);while(S.defect===old||S.defect.spot===at);paintCar();
   $('dN').textContent='Clone '+save.clone;$('dN').dataset.t='Clone '+save.clone;$('dStory').textContent=save.clone>8&&R()<.8?pick(LATER):CLONES[Math.min(8,save.clone)];$('dDef').textContent=S.defect.n+'.';$('dDefT').textContent=S.defect.d;
-  $('dStat').textContent=`${kmText(q.km)}${i<0?'':i?', '+nth(i+1)+' furthest ever':', further than anyone has ever been'}.${i>0&&save.board[0]===q&&save.board.length>1?' Your best yet.':''}${S.by?' Killed by '+S.by+'.':''}`;$('dNext').textContent=(up1?kmText(Math.max(.1,up1.km-q.km))+' short of '+(up1.rival||up1.mate?up1.n:'clone '+up1.c)+'. ':'')+S.kills+' flattened, '+S.coins+' coin'+(S.coins===1?'':'s')+'.'+(q.s?' '+q.w+' did '+q.s+'% of the damage.':'')+(walk?' '+walk:'');$('dBoss').hidden=!save.boss;vat($('vat'),carPic);hub();const go=()=>{S.mode='dead';show('dead');$('hud').hidden=true};needName()?askName(go):go()}
+  $('dStat').textContent=`${kmText(q.km)}${i<0?'':i?', '+nth(i+1)+' furthest ever':', further than anyone has ever been'}.${i>0&&save.board[0]===q&&save.board.length>1?' Your best yet.':''}${S.by?' Killed by '+S.by+'.':''}`;deadLine=()=>{const B=ladder().reverse(),up1=B.find(o=>o.mate&&o.km>q.km)||B.find(o=>o!==q&&o.km>q.km);$('dNext').textContent=(up1?kmText(Math.max(.1,up1.km-q.km))+' short of '+(up1.rival||up1.mate?up1.n:'clone '+up1.c)+'. ':'')+S.kills+' flattened, '+S.coins+' coin'+(S.coins===1?'':'s')+'.'+(q.s?' '+q.w+' did '+q.s+'% of the damage.':'')+(walk?' '+walk:'')};deadLine();$('dBoss').hidden=!save.boss;vat($('vat'),carPic);hub();const go=()=>{S.mode='dead';show('dead');$('hud').hidden=true};needName()?askName(go):go()}
 const want=()=>Object.keys(CARS).filter(k=>!save.own.includes(k)&&CARS[k].price<=save.coins).pop();
 function vat(c,pic,locked){const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.scale(2,2);x.lineJoin=x.lineCap='round';const A=locked?['#1d2140','#3d4a86','#6675c4','#b9c4ff']:['#1c3a12','#78c21a','#a8e81e','#dcff9a'];
   const t=shp(x,'M34 12 H266 Q292 12 292 62 Q292 112 266 112 H34 Q8 112 8 62 Q8 12 34 12 Z',A[0],5);inside(x,t,()=>{x.fillStyle=A[1];x.fill(new Path2D('M0 26 Q75 18 150 26 T300 26 V130 H0 Z'));x.fillStyle=A[2];x.fill(new Path2D('M0 26 Q75 18 150 26 T300 26 V34 Q225 42 150 34 T0 34 Z'));for(let i=0;i<15;i++){x.beginPath();x.arc(24+i*18.5,96-h2(i,2,4)*58,2+h2(i,5,1)*5,0,7);x.lineWidth=2;x.strokeStyle=A[3];x.stroke()}
@@ -2881,6 +2893,8 @@ $('how').textContent=touchy?'Left thumb steers. Hold the right side to slide, le
 /* thumbs: left side steers, right side slides, a drag anywhere steers */
 const pad=$('pad'),fing={};let sid=null,did=null;
 function setStick(p){let dx=p.x-p.ox,dy=p.y-p.oy;const d=hyp(dx,dy),m=54;if(d>m){p.ox=p.x-dx/d*m;p.oy=p.y-dy/d*m;dx=dx/d*m;dy=dy/d*m}stick.x=dx;stick.y=dy;stick.m=Math.min(1,d/m);const e=$('stick');e.style.transform=`translate(${p.ox}px,${p.oy}px)`;e.firstElementChild.style.transform=`translate(${dx}px,${dy}px)`}
+/* stops an iPhone treating a thumb near the edge as a swipe back */
+pad.addEventListener('touchstart',e=>{if(e.cancelable&&S.mode==='play')e.preventDefault()},{passive:false});
 pad.addEventListener('pointerdown',e=>{if(S.mode!=='play')return;e.preventDefault();try{pad.setPointerCapture(e.pointerId)}catch(_){}
   const p=fing[e.pointerId]={x:e.clientX,y:e.clientY,ox:e.clientX,oy:e.clientY};if(sid===null&&(e.clientX<cw*.56||e.pointerType==='mouse')){sid=e.pointerId;stick.on=true;$('stick').hidden=false;setStick(p)}else if(did===null){did=e.pointerId;in_.drift=1}});
 pad.addEventListener('pointermove',e=>{const p=fing[e.pointerId];if(!p)return;p.x=e.clientX;p.y=e.clientY;if(e.pointerId===sid){stick.on=true;setStick(p)}else if(e.pointerId===did&&sid===null&&hyp(p.x-p.ox,p.y-p.oy)>26){did=null;in_.drift=0;sid=e.pointerId;stick.on=true;$('stick').hidden=false;setStick(p)}});
@@ -3215,7 +3229,7 @@ const rid=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(v=>'abcdefghijkm
 const me=()=>save.me&&save.me.id?save.me:(save.me={id:rid(10),key:rid(24),n:''});
 const tidy=s=>String(s||'').replace(/[^\p{L}\p{N} .'!?&-]/gu,'').replace(/\s+/g,' ').trim().slice(0,14);
 const others=()=>SITE?crew.filter(q=>q.id!==me().id):[];
-function gotCrew(L){if(!Array.isArray(L))return;crew=L.filter(q=>q&&q.n&&q.km>0).map(q=>({...q,mate:1,k:CARS[q.k]?q.k:'ss',g:{g:0,b:0,w:0,...q.g}}));crewUp=Date.now();try{localStorage.setItem('badtrip-crew',JSON.stringify(crew))}catch(e){}if(S.mode==='board')openBoard();else if(S.mode==='title')titleLine()}
+function gotCrew(L){if(!Array.isArray(L))return;crew=L.filter(q=>q&&q.n&&q.km>0).map(q=>({...q,mate:1,k:CARS[q.k]?q.k:'ss',g:{g:0,b:0,w:0,...q.g}}));crewUp=Date.now();try{localStorage.setItem('badtrip-crew',JSON.stringify(crew))}catch(e){}if(S.mode==='board')openBoard();else if(S.mode==='title')titleLine();else if(S.mode==='dead'&&deadLine)deadLine()}
 /* send the best run that hasn't gone up yet, and bring everybody else's back */
 async function sync(q){if(!SITE)return;if(q&&q.km>=.3&&!(save.unsent&&save.unsent.km>=q.km)){save.unsent=q;store()}const m=me(),u=m.n?save.unsent:null;
   try{const r=u?await fetch(SITE.api,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:m.id,key:m.key,n:m.n,run:u})}):await fetch(SITE.api);if(!r.ok)return;const d=await r.json();if(u&&save.unsent===u){delete save.unsent;store()}gotCrew(d.list)}catch(e){/* no signal. It goes up next time */}}
@@ -3245,7 +3259,7 @@ async function openSave(t){const a=un64(t.slice(1)),o=JSON.parse(new TextDecoder
 async function moveLink(){const a=$('oMove');a.hidden=!HOME||!!SITE;if(a.hidden)return;a.href=HOME+'/#p='+await packSave()}
 /* turning up with progress in the link */
 async function takeOver(){const m=/^#p=(.+)$/.exec(location.hash);if(!m||!SITE)return;history.replaceState(null,'',location.pathname);let o;try{o=await openSave(m[1])}catch(e){return}
-  const use=()=>{const keep={me:save.me,unsent:save.unsent};for(const k in save)delete save[k];Object.assign(save,DEF(),o,keep);if(save.board[0]&&!(save.unsent&&save.unsent.km>save.board[0].km))save.unsent=save.board[0];store();sync();toTitle();banner('You made it','Your cars, coins and slices came with you')};
+  const use=()=>{const keep={me:save.me,unsent:save.unsent};for(const k in save)delete save[k];Object.assign(save,DEF(),o,keep);if(save.board[0]&&!(save.unsent&&save.unsent.km>save.board[0].km))save.unsent=save.board[0];store();sync();const then=()=>{toTitle();banner('You made it','Your cars, coins and slices came with you')};needName()?askName(then):then()};
   if(save.clone<2&&!save.board.length&&!save.seen)use();else{S.mode='carry';$('cyT').textContent='The link has clone '+o.clone+', '+(o.board[0]?kmText(o.board[0].km)+' best':'no distance yet')+' and '+o.coins+' coins. This phone has clone '+save.clone+', '+(save.board[0]?kmText(save.board[0].km)+' best':'no distance yet')+' and '+(save.coins||0)+' coins.';$('cyGo').onclick=use;$('cyNo').onclick=toTitle;show('carry');$('hud').hidden=true}}
 }
 </script>

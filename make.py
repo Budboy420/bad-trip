@@ -32,7 +32,7 @@ page = page[:at] + page[page.index('>', at) + 2:]
 swap('<title>Bad Trip prototype</title>', f'''<title>Bad Trip</title>
 <meta name="description" content="{ABOUT}">
 <meta property="og:type" content="website"><meta property="og:title" content="Bad Trip"><meta property="og:description" content="{ABOUT}"><meta property="og:url" content="{URL}/"><meta property="og:image" content="{URL}/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#14162a"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Bad Trip">''')
+<meta name="theme-color" content="#14162a"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Bad Trip">''')
 # This line is what switches the shared scoreboard on
 swap('<script src="art.js"></script>', f"<script>window.BT_SITE={{api:'/api/board',url:'{URL}'}}</script>\n<script src=\"art.js\"></script>")
 
