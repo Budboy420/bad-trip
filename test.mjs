@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import { add, cleanRun, list, post, text } from './lib/board.js';
+const K = 'k'.repeat(24), run = (km, o) => ({ km, k: 'ss', c: 3, t: 2, n: 400, by: 'a possum', w: 'Twin guns', s: 40, p: 900, g: { g: 1, b: 0, w: 2 }, ...o });
+let d = { p: {} };
+assert.equal(add(d, { id: 'aaaaaaaaaa', key: K, n: 'Dave', run: run(3.2) }), true);
+assert.equal(add(d, { id: 'aaaaaaaaaa', key: K, n: 'Dave', run: run(2) }), false, 'a worse run is not saved');
+assert.equal(d.p.aaaaaaaaaa.km, 3.2);
+assert.equal(add(d, { id: 'aaaaaaaaaa', key: K, n: 'David', run: run(2) }), true, 'a new name is saved');
+assert.equal(d.p.aaaaaaaaaa.km, 3.2); assert.equal(d.p.aaaaaaaaaa.n, 'David');
+assert.throws(() => add(d, { id: 'aaaaaaaaaa', key: 'z'.repeat(24), n: 'Thief', run: run(9) }), /another phone/);
+for (const bad of [null, {}, { id: 'x', key: K, n: 'A', run: run(1) }, { id: 'bbbbbbbbbb', key: K, n: '<>', run: run(1) }, { id: 'bbbbbbbbbb', key: K, n: 'B', run: run(0.1) }, { id: 'bbbbbbbbbb', key: K, n: 'B', run: run(1, { k: 'tank' }) }, { id: '__proto__', key: K, n: 'B', run: run(1) }]) assert.throws(() => add(d, bad), (e) => e.status === 400);
+assert.equal(cleanRun(run(1e9)).km, 99); assert.equal(cleanRun(run('NaN')), null);
+assert.equal(text('<img src=x onerror=alert(1)>', 40), 'img srcx onerroralert1'); assert.equal(text('a\u2019tall  fella!', 40), 'a\u2019tall fella!'); assert.equal(text('M\u0101ori', 9), 'M\u0101ori');
+const L = list(d); assert.equal(L.length, 1); assert.ok(!('h' in L[0]) && !JSON.stringify(L).includes(K)); assert.equal(list(d, ['David']).length, 0); assert.equal(list(d, ['aaaaaaaaaa']).length, 0);
+/* twenty people finish at once and nobody gets lost */
+let file = null, ver = 0;
+const store = { async load() { await new Promise((r) => setTimeout(r, Math.random() * 6)); return { d: file ? JSON.parse(file) : { p: {} }, tag: file ? ver : null }; }, async save(x, tag) { await new Promise((r) => setTimeout(r, Math.random() * 6)); if (tag !== (file ? ver : null)) return false; file = JSON.stringify(x); ver++; return true; } };
+await Promise.all([...Array(20)].map((_, i) => post(store, { id: 'player' + String(i).padStart(4, '0'), key: K, n: 'P' + i, run: run(1 + i / 10) }, 40)));
+assert.equal(list(JSON.parse(file)).length, 20); assert.equal(list(JSON.parse(file))[0].n, 'P19');
+for (let i = 0; i < 260; i++) add(d, { id: 'many' + String(i).padStart(6, '0'), key: K, n: 'M' + i, run: run(1 + i / 100) });
+assert.equal(Object.keys(d.p).length, 200); assert.equal(list(d).length, 60);
+console.log('all good');
