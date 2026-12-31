@@ -167,15 +167,15 @@ const MORE=[['kill','{n} more demons love. They keep coming back',[300,450,600]]
 /* Cars. top: speed, grip and slide: how it holds the road, turn and spin: steering normally and mid-slide.
    geo says where things bolt on, measured from the middle of the car with the nose pointing right */
 const CARS={
-  ss:{n:'The 402',trip:'power',price:0,start:'guns',d:'Big blower, terrible economy, good at everything.',q:'Every kill winds you up and you hit harder. Getting hit lets it all out.',top:560,grip:6.4,slide:1.45,turn:3.05,spin:4.3,hp:100,size:1.12,
+  ss:{n:'The 402',trip:'power',price:0,start:'guns',d:'Big blower, terrible economy, good at everything.',q:'Every kill winds you up and you hit harder. Getting hit lets it all out.',top:560,grip:6.4,slide:1.45,turn:3.05,spin:4.3,hp:100,size:1.3,
     geo:{w:104,l:40,h:31,r:17,nose:50,nw:13.5,eye:44,bon:27,roof:-11,ax:[27,-28],sy:17,tail:-53,wing:-10,pipes:1}},
-  mower:{n:'Stolen mower',trip:'field',price:50,start:'blades',d:'Tiny and quick. The demons want it back.',q:'Cutting through paddocks gives you goo.',top:640,grip:7.4,slide:1.7,turn:3.9,spin:5.1,hp:70,size:1.15,
+  mower:{n:'Stolen mower',trip:'field',price:50,start:'blades',d:'Tiny and quick. The demons want it back.',q:'Cutting through paddocks gives you goo.',top:640,grip:7.4,slide:1.7,turn:3.9,spin:5.1,hp:70,size:1.33,
     geo:{w:66,l:42,h:15,r:17,nose:32,nw:10,eye:30,bon:14,roof:-13,ax:[19,-20],sy:18,tail:-34,wing:-12}},
-  van:{n:'Ice cream van',trip:'sugar',price:90,start:'pies',d:'The jingle drags every demon nearby straight at you.',q:'Anything close gets brain freeze. Enough goo sets off a sugar rush.',top:505,grip:5.7,slide:1.35,turn:2.85,spin:3.9,hp:135,size:1.12,
+  van:{n:'Ice cream van',trip:'sugar',price:90,start:'pies',d:'The jingle drags every demon nearby straight at you.',q:'Anything close gets brain freeze. Enough goo sets off a sugar rush.',top:505,grip:5.7,slide:1.35,turn:2.85,spin:3.9,hp:135,size:1.3,
     geo:{w:100,l:50,h:27,r:22,nose:49,nw:17,eye:46,bon:38,roof:-4,ax:[29,-30],sy:22,tail:-51,wing:-8}},
-  hearse:{n:'Hearse',trip:'guilt',price:140,start:'halo',lv:2,ram:1.3,d:'Slow, heavy and very hard to kill. Goes through demons, not around them.',q:'Some of the demons you flatten get back up and work for you.',top:480,grip:5.3,slide:1.3,turn:2.65,spin:3.7,hp:140,size:1.08,
+  hearse:{n:'Hearse',trip:'guilt',price:140,start:'halo',lv:2,ram:1.3,d:'Slow, heavy and very hard to kill. Goes through demons, not around them.',q:'Some of the demons you flatten get back up and work for you.',top:480,grip:5.3,slide:1.3,turn:2.65,spin:3.7,hp:140,size:1.25,
     geo:{w:128,l:43,h:43,r:18,nose:62,nw:14,eye:58,bon:40,roof:-16,ax:[37,-36],sy:18,tail:-65,wing:-12}},
-  racer:{n:'Boy racer',trip:'ego',price:220,start:'doof',d:'Extremely fast. He will tell you about it.',q:'Copies of you follow behind and run things over.',top:625,grip:6.9,slide:1.65,turn:3.3,spin:4.7,hp:95,size:1.1,
+  racer:{n:'Boy racer',trip:'ego',price:220,start:'doof',d:'Extremely fast. He will tell you about it.',q:'Copies of you follow behind and run things over.',top:625,grip:6.9,slide:1.65,turn:3.3,spin:4.7,hp:95,size:1.28,
     geo:{w:100,l:44,h:30,r:17.5,nose:49,nw:15,eye:45,bon:29,roof:-6,ax:[29,-26],sy:19,tail:-51,wing:-22}}};
 /* ---------- Every car is a different kind of trip ---------- */
 /* w: which world gets painted. foes: who else turns up, how many seconds in, and how often. boss: who is waiting at the end */

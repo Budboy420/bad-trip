@@ -1,7 +1,7 @@
 /* ---------- The scoreboard: a name on every run, and your mates on the same board ---------- */
 /* only the website has the shared board. Everywhere else the names stay on this phone */
-const SITE=window.BT_SITE||null,WEB=window.BT_HOME||'';
-let crew=[],crewUp=0,sending=false,resend=false;
+const SITE=window.BT_SITE||null,WEB=window.BT_HOME||'',RULES=2;
+let crew=[],crewUp=0,sending=false,resend=false,crewOld=[];
 const rid=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(v=>'abcdefghijkmnpqrstuvwxyz23456789'[v%32]||'2').join('');
 const me=()=>{const m=save.me||(save.me={n:''});if(!m.id){m.id=rid(10);m.key=rid(24)}return m};
 const tidy=s=>String(s||'').replace(/[^\p{L}\p{N} .'!?&-]/gu,'').replace(/\s+/g,' ').trim().slice(0,14);
@@ -12,24 +12,31 @@ const bestAs=n=>save.board.find(q=>q.nm&&who(q.nm)===who(n));
 const others=()=>SITE?crew.filter(q=>{const[p,w]=q.id.split('~');return p!==me().id||!!w&&!bestAs(w)}):[];
 /* everybody with a name, furthest first: mates, and anyone who has played on this phone */
 function people(){const P=others().map(q=>({n:q.n,km:q.km})),seen={};for(const q of save.board){const k=q.nm&&who(q.nm);if(k&&!seen[k]){seen[k]=1;P.push({n:q.nm,km:q.km,k})}}return P.sort((a,b)=>b.km-a.km)}
-function gotCrew(L){if(!Array.isArray(L))return;crew=L.filter(q=>q&&q.n&&q.km>0).map(q=>({...q,mate:1,k:CARS[q.k]?q.k:'ss',g:{g:0,b:0,w:0,...q.g}}));crewUp=Date.now();try{localStorage.setItem('badtrip-crew',JSON.stringify(crew))}catch(e){}if(S.mode==='board')openBoard();else if(S.mode==='title')titleLine();else if(S.mode==='dead'&&deadLine)deadLine()}
+const asMate=L=>L.filter(q=>q&&q.n&&q.km>0).map(q=>({...q,mate:1,k:CARS[q.k]?q.k:'ss',g:{g:0,b:0,w:0,...q.g}}));
+function gotCrew(L,O){if(!Array.isArray(L))return;crew=asMate(L);if(Array.isArray(O)){crewOld=asMate(O);try{localStorage.setItem('badtrip-old',JSON.stringify(crewOld))}catch(e){}}crewUp=Date.now();try{localStorage.setItem('badtrip-crew',JSON.stringify(crew))}catch(e){}if(S.mode==='board')openBoard(null,S.oldB);else if(S.mode==='title')titleLine();else if(S.mode==='dead'&&deadLine)deadLine()}
 
 /* this phone keeps the furthest 25, and the best one from anybody who didn't make it */
 function cutBoard(){const seen={};save.board=save.board.sort((a,b)=>b.km-a.km).filter((q,i)=>{const k=q.nm?who(q.nm):'',first=k&&!seen[k];if(k)seen[k]=1;return i<25||first||q===S.last})}
 /* the best run under each name waits here until it's on the board */
-function toSend(n,q,from){if(!SITE)return;const u=save.up.find(o=>who(o.n)===who(n));if(!u){save.up.push(from?{n,run:q,from}:{n,run:q});return}if(q.km>u.run.km)u.run=q;u.n=n;if(from)u.from=from}
+function toSend(n,q,from,v=RULES){if(!SITE)return;const u=save.up.find(o=>who(o.n)===who(n)&&(o.v||1)===v);if(!u){save.up.push({n,run:q,v,...(from?{from}:{})});return}if(q.km>u.run.km)u.run=q;u.n=n;if(from)u.from=from}
 function nameRun(q,n){q.nm=n;me().n=n;cutBoard();if(!(save.sent[who(n)]>=q.km))toSend(n,q)}
 /* runs nobody claimed belong to whoever played last, and any best the website hasn't had goes up */
 function catchUp(){const n=save.me&&save.me.n,B={};for(const q of save.board){if(q.nm===undefined&&n)q.nm=n;if(q.nm&&!B[who(q.nm)])B[who(q.nm)]=q}for(const k in B)if(!(save.sent[k]>=B[k].km))toSend(B[k].nm,B[k]);delete save.unsent;delete save.noName;store()}
 /* puts a spelling mistake right, on every run that has it */
-function rename(n){const old=me().n;if(old===n)return;for(const q of save.board)if(q.nm&&who(q.nm)===who(old))q.nm=n;me().n=n;const b=bestAs(n),u=save.up.find(o=>who(o.n)===who(old));save.up=save.up.filter(o=>o!==u);delete save.sent[who(old)];if(b)toSend(n,b,u&&u.from||old);store()}
+function rename(n){const old=me().n;if(old===n)return;for(const q of save.board)if(q.nm&&who(q.nm)===who(old))q.nm=n;me().n=n;const b=bestAs(n),mine=o=>who(o.n)===who(old),u=save.up.find(o=>mine(o)&&o.v===RULES),u1=save.up.find(o=>mine(o)&&o.v===1),z=(save.old||[]).filter(q=>q.nm&&who(q.nm)===who(old));for(const q of z)q.nm=n;save.up=save.up.filter(o=>!mine(o));delete save.sent[who(old)];if(b)toSend(n,b,u&&u.from||old);if(z[0])toSend(n,z[0],u1&&u1.from||old,1);store()}
+/* The game got a lot harder at 2. Distances from before that move to a page of their own, and the board starts again.
+   Coins, cars and everything you've unlocked stay where they are */
+function newRules(){if(save.rules===RULES)return;save.up=save.up||[];save.sent=save.sent||{};if(save.live){save.board.push({...save.live});delete save.live}
+  const had=save.board.length||save.bestKm||save.best;for(const u of save.up)u.v=u.v||1;const n=save.me&&save.me.n,seen={},B=save.board.sort((a,b)=>b.km-a.km);
+  for(const q of B){if(q.nm===undefined&&n)q.nm=n;const k=q.nm&&who(q.nm);if(k&&!seen[k]){seen[k]=1;/* anything the old board never got still goes there */if(!(save.sent[k]>=q.km))toSend(q.nm,q,null,1)}}
+  save.old=[...(save.old||[]),...B].sort((a,b)=>b.km-a.km).slice(0,25);save.board=[];save.sent={};save.passed=[];save.best=save.bestKm=0;save.rules=RULES;if(had)save.news=1;store()}
 /* send whatever is waiting, and bring everybody else's back */
 async function sync(){if(!SITE)return;if(sending){resend=true;return}sending=true;let d=null;const m=me();
-  try{for(let i=0;i<20&&save.up.length;i++){const u=save.up[0],q=u.run,n=u.n,r=await fetch(SITE.api,{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({id:m.id,key:m.key,n,run:q,from:u.from})});
-      if(r.status===429||r.status>=500)break;if(r.ok){d=await r.json();save.sent[who(n)]=Math.max(save.sent[who(n)]||0,q.km)}
+  try{for(let i=0;i<20&&save.up.length;i++){const u=save.up[0],q=u.run,n=u.n,r=await fetch(SITE.api,{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({id:m.id,key:m.key,n,run:q,from:u.from,v:u.v>1?u.v:undefined})});
+      if(r.status===429||r.status>=500)break;if(r.ok){const j=await r.json();if(u.v===RULES){d=j;save.sent[who(n)]=Math.max(save.sent[who(n)]||0,q.km)}}
       if(u.run===q&&u.n===n)save.up=save.up.filter(o=>o!==u);store()}
-    if(!d){const r=await fetch(SITE.api);if(r.ok)d=await r.json()}}catch(e){/* no signal. It goes up next time */}
-  sending=false;if(d)gotCrew(d.list);if(resend){resend=false;sync()}}
+    if(!d||!d.old&&!crewOld.length){const r=await fetch(SITE.api+'?v='+RULES);if(r.ok)d=await r.json()}}catch(e){/* no signal. It goes up next time */}
+  sending=false;if(d)gotCrew(d.list,d.old);if(resend){resend=false;sync()}}
 addEventListener('online',()=>sync());
 function titleLine(){const o=others();if(!o.length||S.mode!=='title')return;const top=[...o].sort((a,b)=>b.km-a.km)[0],b=save.board[0],t=b&&b.km>=top.km?'You\u2019re winning. '+top.n+' is on '+kmText(top.km)+'.':top.n+' is winning on '+kmText(top.km)+'.';$('best').lastElementChild.textContent=t;$('best').hidden=false}
 
@@ -62,11 +69,11 @@ $('oTell').onclick=e=>brag(e.currentTarget);$('oName').onclick=()=>askName(()=>o
 /* ---------- Taking your progress to the website ---------- */
 const b64=a=>btoa(String.fromCharCode(...a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),un64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const pipe=async(a,T,k)=>new Uint8Array(await new Response(new Blob([a]).stream().pipeThrough(new T(k))).arrayBuffer());
-async function packSave(){const o={...save,board:save.board.slice(0,12),nick:save.me&&save.me.n||''};for(const k of['me','up','sent','unsent','live','noName'])delete o[k];const a=new TextEncoder().encode(JSON.stringify(o));try{return'z'+b64(await pipe(a,CompressionStream,'deflate-raw'))}catch(e){return'j'+b64(a)}}
+async function packSave(){const o={...save,board:save.board.slice(0,12),old:(save.old||[]).slice(0,12),nick:save.me&&save.me.n||''};for(const k of['me','up','sent','unsent','live','noName'])delete o[k];const a=new TextEncoder().encode(JSON.stringify(o));try{return'z'+b64(await pipe(a,CompressionStream,'deflate-raw'))}catch(e){return'j'+b64(a)}}
 async function openSave(t){const a=un64(t.slice(1)),o=JSON.parse(new TextDecoder().decode(t[0]==='z'?await pipe(a,DecompressionStream,'deflate-raw'):a));if(!o||typeof o!=='object'||!Array.isArray(o.own)||!o.own.every(k=>CARS[k])||!(o.clone>0))throw 0;return o}
 /* the button to go over is a real link, so the phone treats it like one */
 async function moveLink(){const a=$('oMove');a.hidden=!WEB||!!SITE;if(a.hidden)return;a.href=WEB+'/#p='+await packSave()}
 /* turning up with progress in the link */
 async function takeOver(){const m=/^#p=(.+)$/.exec(location.hash);if(!m||!SITE)return;history.replaceState(null,'',location.pathname);let o;try{o=await openSave(m[1])}catch(e){return}
-  const use=()=>{const keep={me:save.me,up:save.up,sent:save.sent};for(const k in save)delete save[k];Object.assign(save,DEF(),o,keep);if(!me().n)me().n=tidy(o.nick);delete save.nick;const then=()=>{toTitle();$('tLine').textContent='You made it. Your stuff came with you.'};if(save.board[0]&&!me().n)askName(then,save.board[0]);else{catchUp();sync();then()}};
+  const use=()=>{const keep={me:save.me,up:save.up,sent:save.sent};for(const k in save)delete save[k];Object.assign(save,DEF(),o,keep);if(!me().n)me().n=tidy(o.nick);delete save.nick;newRules();const then=()=>{toTitle();$('tLine').textContent='You made it. Your stuff came with you.'};if(save.board[0]&&!me().n)askName(then,save.board[0]);else{catchUp();sync();then()}};
   if(save.clone<2&&!save.board.length&&!save.seen)use();else{S.mode='carry';$('cyT').textContent='The link has clone '+o.clone+', '+(o.board[0]?kmText(o.board[0].km)+' best':'no distance yet')+' and '+o.coins+' coins. This phone has clone '+save.clone+', '+(save.board[0]?kmText(save.board[0].km)+' best':'no distance yet')+' and '+(save.coins||0)+' coins.';$('cyGo').onclick=use;$('cyNo').onclick=toTitle;show('carry');$('hud').hidden=true}}

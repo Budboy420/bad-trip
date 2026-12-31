@@ -336,7 +336,7 @@ body:has(#seat:not([hidden])) #say{top:203px}
 <section id="dash" class="scr dim page" hidden><div class="gtop"><h2 class="drip" data-t="Dash junk">Dash junk</h2></div><canvas id="dashPic" width="600" height="210" role="img" aria-label="Your dashboard, with whatever you have put on it"></canvas><p id="jTxt" aria-live="polite"></p><div id="jList" class="list"></div><button id="jBack" class="big">Back</button></section>
 <section id="bin" class="scr dim" hidden><h2 id="binN" class="drip" data-t="Chilly bin">Chilly bin</h2><canvas id="binPic" width="600" height="420" role="img" aria-label="A chilly bin"></canvas><div id="loot" aria-live="polite"></div><button id="binGo" class="big">Open it</button></section>
 <section id="bench" class="scr dim page" hidden><div class="gtop"><h2 id="nN" class="drip" data-t="The 402">The 402</h2><p class="purse"><canvas class="sp" width="64" height="64" aria-hidden="true"></canvas><span id="nSp">0</span></p></div><canvas id="nPic" width="640" height="300" role="img" aria-label="Your car on the workshop floor"></canvas><div id="nLv">Level 1<div class="bar"><i id="nBar"></i></div><p id="nKm"></p></div><div id="nList" class="list"></div><button id="nBack" class="big">Back</button></section>
-<section id="board" class="scr dim page" hidden><div class="gtop"><h2 class="drip" data-t="How far">How far</h2></div><p id="oBest"></p><div id="oRow" class="row" hidden><button id="oTell" class="quiet-b">Tell your mates</button><button id="oName" class="quiet-b">Change your name</button><a id="oMove" class="quiet-b" target="_blank" rel="noopener" hidden>Play with your mates</a></div><div id="oList" class="list"></div><button id="oBack" class="big">Back</button></section>
+<section id="board" class="scr dim page" hidden><div class="gtop"><h2 class="drip" data-t="How far">How far</h2></div><p id="oBest"></p><div id="oRow" class="row" hidden><button id="oTell" class="quiet-b">Tell your mates</button><button id="oName" class="quiet-b">Change your name</button><button id="oOld" class="quiet-b" hidden>Old scores</button><a id="oMove" class="quiet-b" target="_blank" rel="noopener" hidden>Play with your mates</a></div><div id="oList" class="list"></div><button id="oBack" class="big">Back</button></section>
 <section id="fork" class="scr dim" hidden><h2 class="drip" data-t="Which way?" style="font-size:clamp(46px,min(14vw,10vh),84px)">Which way?</h2><p id="fT"></p><div id="fGo"></div></section>
 <section id="story" class="scr dim" hidden><canvas id="stPic" width="800" height="500" role="img" aria-label="What happened"></canvas><p id="stN"></p><h2 id="stT"></h2><p id="stP" aria-live="polite"></p><p id="stZ" class="label"></p><div id="stGo" class="row"></div></section>
 <section id="name" class="scr dim" hidden><h2 class="drip" data-t="Who was that?" style="font-size:clamp(46px,min(13vw,10vh),84px)">Who was that?</h2><canvas id="nmPic" width="640" height="300" role="img"></canvas><p id="nmT"></p><input id="nmIn" maxlength="14" autocomplete="nickname" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Your name" aria-label="Your name"><div class="row"><button id="nmGo" class="big" disabled>Save it</button><button id="nmNo" class="quiet-b">Don’t save</button></div></section>
@@ -353,6 +353,56 @@ body:has(#seat:not([hidden])) #say{top:203px}
 </style>
 <button id="tSnd" class="ib snd" aria-label="Sound" hidden><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="yes" d="M17 9q2 3 0 6M20 6q4 6 0 12"/><path class="no" d="M17 9l5 6M22 9l-5 6"/></svg></button>
 
+
+<style>
+/* ---------- v6: only what you need while you are driving ----------
+   Top line: goo. Under it, on the left: health, what the car runs on, how far. On the right: coins and pause.
+   Then one strip for words. A title, somebody talking and your passenger take turns in it, never at once. */
+#hud p,#hud #cash,#hud #duel{text-shadow:0 2px 0 var(--ink),1.5px 0 0 var(--ink),-1.5px 0 0 var(--ink),0 -1.5px 0 var(--ink)}
+#goo{position:fixed;left:0;right:0;top:0;width:auto;height:6px;border:0;border-radius:0;box-shadow:none;background:rgba(12,10,20,.55)}
+#bars{left:12px;top:15px;width:min(39vw,190px);gap:4px}
+#hp{height:20px;border-width:3px;border-radius:10px;box-shadow:none;background:rgba(12,10,20,.72)}#hp i{border-radius:7px}#hp b{font-size:15px;top:-1px;left:9px}
+#perk{height:9px;border-width:2px;border-radius:6px;box-shadow:none;background:rgba(12,10,20,.72)}#perk b,#pwr,#btns .snd,#km span{display:none}
+#km,#clock{font-size:16px;padding:0 0 0 2px;line-height:1;grid-row:3;grid-column:1;justify-self:start}#clock{margin-left:60px}#clock.near{color:#ffd84a}
+#btns{right:12px;top:14px}#btns .ib{width:42px;height:42px;border-width:3px;box-shadow:none;background:rgba(12,10,20,.6);border-color:rgba(255,241,208,.85)}#btns .ib svg{stroke:var(--cream)}
+#cash{right:64px;top:25px;font-size:19px;gap:4px}#cash .coinpic{width:20px;height:20px}
+#chain,body:has(#duel:not([hidden])) #chain{right:14px;top:66px;font-size:27px;transform:none}#chain small{font-size:13px}#chain.in{animation:thump6 .16s ease-out}@keyframes thump6{from{transform:scale(1.18)}}
+#seat{left:10px;top:80px;gap:5px}#seat canvas{width:36px;height:36px}#seat p{font-size:15px}#seat .bar{height:8px;width:88px;border-width:2px;margin-top:3px;box-shadow:none;background:rgba(12,10,20,.72)}
+#say,body:has(#seat:not([hidden])) #say{left:10px;right:auto;top:78px;transform:none;width:max-content;max-width:min(330px,calc(100vw - 96px));font-size:17px;line-height:1.15;padding:6px 12px 8px;background:rgba(12,10,20,.8);color:var(--cream);border:0;border-radius:10px;box-shadow:none}
+#say.in{animation:drop6 .2s ease-out}@keyframes drop6{from{transform:translateY(-8px);opacity:0}}
+#say.who{grid-template-columns:38px minmax(0,1fr);gap:8px;padding:5px 12px 6px 6px}#say .face{width:38px;height:38px}#say b{color:#ff9ac0}
+#banner,#banner.lower{left:10px;right:10px;top:74px;gap:3px;justify-items:center}
+#banner b{font-size:40px;white-space:nowrap;line-height:1.05}#banner b::before,#banner b::after{text-wrap:nowrap;white-space:nowrap}
+#banner span{font-size:16px;padding:3px 12px 5px;transform:none;background:rgba(12,10,20,.8);color:var(--cream);border:0;box-shadow:none;border-radius:9px}
+#banner.in{animation:slam6 .26s cubic-bezier(.2,1.4,.5,1)}@keyframes slam6{from{transform:scale(1.25);opacity:0}}
+#seat,#say,#chain,#duel{transition:opacity .15s}
+body:has(#banner:not([hidden])) :is(#seat,#say,#chain),body:has(#say:not([hidden])) #seat{opacity:0!important}
+#duel{left:12px;right:12px;top:76px;font-size:16px;gap:10px}#duel .bar{height:13px;border-width:3px;border-radius:7px;box-shadow:none;background:rgba(12,10,20,.72)}
+body:has(#duel:not([hidden])) :is(#seat,#say,#banner,#banner.lower){top:116px}body:has(#duel:not([hidden])) #chain{top:112px}
+#hint{font-size:17px;padding:5px 13px 7px;background:rgba(12,10,20,.8);color:var(--cream);border:0;box-shadow:none;border-radius:10px;transform:translateX(-50%)}
+#drift{right:20px;bottom:34px;width:100px;height:100px;background:rgba(240,100,143,.24);border:4px solid rgba(255,241,208,.8);box-shadow:none;color:var(--cream);text-shadow:0 2px 0 var(--ink);font-size:24px}#drift.on{background:rgba(240,100,143,.6)}
+#move{box-shadow:none;border:4px solid rgba(12,10,20,.55);background:conic-gradient(rgba(255,201,58,.95) calc(var(--m,0)*1turn),rgba(30,26,44,.55) 0);opacity:.8}#move span{background:rgba(20,17,32,.72);color:var(--cream);border:0}#move.go{border-color:var(--ink);background:#ffe14a;opacity:1}#move.go span{border:4px solid var(--ink)}
+#stick::before{border:4px solid rgba(255,241,208,.55);background:rgba(12,10,20,.22);box-shadow:none}#stick i{border-width:3px;opacity:.9}
+@media (max-height:560px) and (min-aspect-ratio:5/4){
+#bars{width:min(26vw,210px)}#seat{top:74px}#say,body:has(#seat:not([hidden])) #say{top:88px;max-width:min(300px,38vw)}
+#banner,#banner.lower{top:12px;left:calc(26px + min(26vw,210px));right:160px}#banner b{font-size:32px}#banner span{font-size:15px}
+#duel{top:14px;left:calc(28px + min(26vw,210px));right:150px}body:has(#duel:not([hidden])) #seat{top:74px}body:has(#duel:not([hidden])) #say{top:88px}body:has(#duel:not([hidden])) :is(#banner,#banner.lower){top:56px}body:has(#duel:not([hidden])):has(#banner:not([hidden])) #say{top:126px}body:has(#duel:not([hidden])) #chain{top:66px}
+body:has(#banner:not([hidden])) :is(#seat,#say,#chain){opacity:1!important}body:has(#say:not([hidden])) #seat{opacity:0!important}body:has(#banner:not([hidden])) #duel{opacity:1}body:has(#banner:not([hidden])) #clock{opacity:0}}
+@media (min-width:900px) and (min-height:561px){
+#bars{width:230px}#hp{height:24px}#hp b{font-size:18px}#km,#clock{font-size:19px}#clock{margin-left:72px}#cash{font-size:22px}#seat{top:92px}#seat p{font-size:18px}#seat .bar{width:130px}#seat canvas{width:46px;height:46px}
+#say,body:has(#seat:not([hidden])) #say{top:112px;font-size:19px;max-width:360px}#chain{font-size:36px;top:74px}#chain small{font-size:16px}
+#banner,#banner.lower{top:20px;left:280px;right:280px}#banner b{font-size:52px}#banner span{font-size:19px}
+#duel{left:27%;right:27%;top:18px;font-size:19px}#duel .bar{height:16px}body:has(#duel:not([hidden])) #seat{top:92px}body:has(#duel:not([hidden])) #say{top:112px}body:has(#duel:not([hidden])) :is(#banner,#banner.lower){top:72px}body:has(#duel:not([hidden])):has(#banner:not([hidden])) #say{top:170px}body:has(#duel:not([hidden])) #chain{top:74px}
+body:has(#banner:not([hidden])) :is(#seat,#say,#chain){opacity:1!important}body:has(#say:not([hidden])) #seat{opacity:0!important}}
+#cards.t1{gap:6px!important;padding-block:5px!important}#cards.t1 #deal{gap:10px!important;margin-top:3px}#cards.t1 .card{line-height:1.03;padding-block:4px 5px!important}#cards.t1 .card>span{gap:0}#cards.t1 .sheet{gap:3px 6px}
+#cards.t2 .sheet .slot small,#cards.t2 #cHelp{display:none}#cards.t2 .card{font-size:15.5px!important}#cards.t2 .card b{font-size:20px!important}#cards.t2 .card em,#cards.t2 .card small{font-size:14px!important}
+#cards.t3 .sheet{display:none}
+/* pages slide in instead of blinking in, cards get dealt, buttons give a little */
+@keyframes in6{from{opacity:0}}@keyframes up6{from{opacity:0;transform:translateY(16px)}}
+.scr.dim:not([hidden]){animation:in6 .16s ease-out}
+#deal .card{animation:up6 .24s cubic-bezier(.2,1.1,.4,1) backwards}#deal .card:nth-child(2){animation-delay:.045s}#deal .card:nth-child(3){animation-delay:.09s}#deal .card:nth-child(4){animation-delay:.135s}
+.big,.quiet-b,.card,.ib,.slot,.sign,.up,.hb{transition:transform .08s ease-out}:is(.big,.quiet-b,.card,.ib,.slot,.sign,.up,.hb):active:not(:disabled){transform:translateY(2px) scale(.975)}
+</style>
 <script src="art.js"></script>
 <script>
 {

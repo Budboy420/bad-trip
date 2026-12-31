@@ -7,7 +7,7 @@ const cooked=(id,list,lv)=>{const a=list.map(p=>FLAVOUR[p.k][0]).join(' ');retur
 const wName=(id,lv=up[id])=>fuse[id]?cooked(id,fuse[id],lv):lv>3?WEAPONS[id].fn:WEAPONS[id].n;
 const fusable=()=>fitted().filter(k=>up[k]>2);
 /* b goes into a. a keeps its spot, b gives its spot back and is gone for the run */
-function cook(a,b){const l=fuse[a]=(fuse[a]||[]).concat({k:b,v:up[b]>3?1.6:1},fuse[b]||[]).slice(0,4);for(const p of l)hostOf[p.k]=a;delete hostOf[a];over[a]=(over[a]||0)+(over[b]||0);delete over[b];delete fuse[b];car.dg[a]=1.6;up[b]=0;gone.add(b);if(b==='pigeon'){mates=mates.filter(m=>m.k);arch=null}if(b==='ball')car.wb=null;if(b==='ufo')car.ufo=null;S.picks+=1;return l}
+function cook(a,b){const l=fuse[a]=(fuse[a]||[]).concat({k:b,v:up[b]>3?1.6:1},fuse[b]||[]).slice(0,4);for(const p of l)hostOf[p.k]=a;delete hostOf[a];over[a]=(over[a]||0)+(over[b]||0);delete over[b];delete fuse[b];car.dg[a]=1.6;up[b]=0;gone.add(b);(car.lt=car.lt||{})[a]=S.vt;{const p=seat(a);formFx(p[0],p[1],FC[b])}if(b==='pigeon'){mates=mates.filter(m=>m.k);arch=null}if(b==='ball')car.wb=null;if(b==='ufo')car.ufo=null;S.picks+=1;return l}
 
 /* the thickest bit of the crowd */
 function crowd(range){const o=foes.filter(e=>!e.dead&&e.k!=='llama'&&hyp(e.x-car.x,e.y-car.y)<range);let b=null,bs=-1;for(let i=0;i<9&&o.length;i++){const e=pick(o);let n=0;for(const q of o)if(Math.abs(q.x-e.x)<120&&Math.abs(q.y-e.y)<120)n++;if(n>bs){bs=n;b=e}}return b}
@@ -82,7 +82,7 @@ const PAY={
   jet(x,y,e,v){ring(x,y,'#bfe4ff',120);near(x,y,120,(q,d)=>{hit(q,20*v,'jet');if(!q.boss){const dx=q.x-car.x,dy=q.y-car.y,l=hyp(dx,dy)||1;q.vx+=dx/l*700;q.vy+=dy/l*700}});if(every('jet2',200))sfx.boost()},
   pies(x,y,e,v){bombs.push({x:x+rnd(-16,16),y:y+rnd(-16,16),vx:rnd(-90,90),vy:rnd(-90,90),t:0,r:84,d:36*v,k:.85,mini:true,src:'pies'});if(bombs.length>26)bombs.shift();sfx.plop()},
   halo(x,y,e,v){ring(x,y,'#ffd84a',130);near(x,y,112,q=>hit(q,22*v,'halo'));for(const h of hexes)if(hyp(h.x-x,h.y-y)<130)h.l=0;if(every('holy',300))tone(1046,1046,.4,'triangle',.05,0,true)},
-  pigeon(x,y,e,v){spr(SP.pigeon[0],x-e.f*8,y-18,.34,.92,0,{fx:e.x<car.x?-1:1,dive:1});hit(e,50*v,'pigeon');if(!e.boss){const a=Math.atan2(y-car.y,x-car.x);e.vx+=Math.cos(a)*560;e.vy+=Math.sin(a)*560}sfx.bonk();if(R()<.1)pop('Gains',x,y-24,'#7fd0ff',20)},
+  pigeon(x,y,e,v){spr(SP.mine||SP.pigeon[0],x-e.f*8,y-18,.34,.92,0,{fx:e.x<car.x?-1:1,dive:1});hit(e,50*v,'pigeon');if(!e.boss){const a=Math.atan2(y-car.y,x-car.x);e.vx+=Math.cos(a)*560;e.vy+=Math.sin(a)*560}sfx.bonk();if(R()<.1)pop('Gains',x,y-24,'#7fd0ff',20)},
   tramp(x,y,e,v){if(!launch(e,.8,x+rnd(-130,130),y+rnd(-130,130),'tramp',38*v))hit(e,34*v,'tramp');sfx.boing()},
   cat(x,y,e,v){paw(x,y,88,58*v,'cat')},
   doof(x,y,e,v){ring(x,y,'#ff9ac0',150);near(x,y,132,(q,d)=>{hit(q,18*v,'doof');if(!q.boss){q.vx+=(q.x-x)/d*330;q.vy+=(q.y-y)/d*330;q.daze=S.t+.4}});sfx.bass(true)},

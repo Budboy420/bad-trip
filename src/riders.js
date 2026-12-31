@@ -104,7 +104,7 @@ function liftPic(id){const c=$('ltPic'),x=c.getContext('2d'),w=S.world||0,Q=[['#
 const cheer=v=>{const r=S.r;if(r&&r.id!=='kevin')r.m=clamp(r.m+v,0,1)};
 /* the part each one plays, a tick at a time */
 const FEEL={
-  nana(r,dt){if(car.boost>0){cheer(-.19*dt);if(r.m<.55&&every('oi',5200))tell('nana',pick(RIDERS.nana.oi),2.4)}else{cheer(.038*dt);heal(car.max*(.0075+.003*r.lv)*dt)}},
+  nana(r,dt){if(car.boost>0){cheer(-.19*dt);if(r.m<.55&&every('oi',5200))tell('nana',pick(RIDERS.nana.oi),2.4)}else{cheer(.038*dt);heal(car.max*(.005+.002*r.lv)*dt)}},
   darren(r,dt){const b=r.bet;if(!b){r.k-=dt;if(r.k<=0&&r.m>.02&&S.phase==='run'&&bossAt()-S.clock>20)newBet(r);return}b.l-=dt;if(b.k==='slide')b.p=Math.max(b.p,car.holdT);if(b.p>=b.n&&b.k!=='clean')return betOver(r,1);if(b.l<=0)betOver(r,b.k==='clean')},
   kevin(){},
   elf(r,dt){cheer((car.drifting?.16:-.03)*dt);r.k-=dt;if(r.k<=0){r.k=swapGun()?ridNum('elf',r.lv):8}},

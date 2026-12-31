@@ -3,7 +3,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 
-const NEED = ['index.html', 'art.js', 'fonts.css', 'preview.jpg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest', 'music/songs.json', 'music/pie/00.mp3'];
+const NEED = ['index.html', 'art.js', 'armsart.js', 'fonts.css', 'preview.jpg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest', 'music/songs.json', 'music/pie/00.mp3'];
 const missing = () => NEED.filter((f) => !existsSync('public/' + f));
 
 /* every file in a .tar: a 512 byte label, then the file padded out to the next 512 */

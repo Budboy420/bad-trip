@@ -3,12 +3,13 @@
    zero and e: when that bar starts and how long an eighth note is. map: only for a song that drifts, [eighth, second] pairs from where it stops being steady.
    parts: what plays for what, bit by bit. The first number is the bit to go round again from, or -1 to stop after the last. -1 and 1e4 are the very start and the very end of the song.
    alt: where every second go comes in, so they do not all start the same.
-   A trip gets its own song by having an entry under its name in music/songs.json and its files in music/<name>/. Until then it gets the pie song */
+   hold: how long the big finish is left alone before the next screen's piano can come in.
+   A trip gets its own song by having an entry under its name in music/songs.json and its files in music/<name>/. Until then it gets the pie song. The Pie's own song is called thepie */
 const SONGS={},BITE=15,LAP=.25;
 function addSong(k,q){const m=q.map||[],T=e=>{if(!m.length||e<=m[0][0])return q.zero+e*q.e;let i=1;while(i<m.length-1&&e>m[i][0])i++;const[a,x]=m[i-1],[b,y]=m[i];return x+(e-a)*(y-x)/(b-a)},
   E=t=>{if(!m.length||t<=m[0][1])return(t-q.zero)/q.e;let i=1;while(i<m.length-1&&t>m[i][1])i++;const[a,x]=m[i-1],[b,y]=m[i];return a+(t-x)*(b-a)/(y-x)},parts={};
   /* every cut lands a hair before a beat */for(const p in q.parts){const[l,...c]=q.parts[p];parts[p]={l,p:c.map(([a,b])=>[a<0?q.from:T(a)-.03,b>9e3?q.to:T(b)-.03])}}
-  SONGS[k]={k,dir:'music/'+k+'/',n:q.n,vol:q.vol||1,alt:q.alt==null?null:T(q.alt)-.03,T,E,parts,bad:0,goes:0}}
+  SONGS[k]={k,dir:'music/'+k+'/',n:q.n,vol:q.vol||1,alt:q.alt==null?null:T(q.alt)-.03,hold:q.hold||0,T,E,parts,bad:0,goes:0}}
 addSong('pie',{n:18,zero:12.6365,e:60/148,from:.6365,to:268.72,alt:233,map:[[436,189.387],[495,213.278],[520,223.377],[525,225.346],[533,228.578],[538,230.566],[563,240.608],[585,249.413],[589,251.021],[592,252.201],[597,254.224],[600,255.402],[631,267.825]],parts:{
   menu:[0,[.5,72.5]],                                  // the riff on its own
   open:[1,[-1,393],[225,249],[49,393]],                // the quiet start, for the drive to the dairy
@@ -18,9 +19,9 @@ addSong('pie',{n:18,zero:12.6365,e:60/148,from:.6365,to:268.72,alt:233,map:[[436
   end:[-1,[585,1e4]],                                  // the last line and the big finish, for when a boss goes down
   calm:[0,[405,429]]}});                               // just the piano
 const HOME={title:.8,dead:.45,garage:.4,book:.4,shed:.4,dairy:.4,scratch:.4,mum:.4,dash:.4,bench:.4,board:.4,name:.45,carry:.4},VOL={boss:.5,end:.5,card:.6};
-const Tune={g:null,q:SONGS.pie,part:null,i:0,p:0,t:0,soft:0,segs:[],box:{},got:0,bad:0,vol:-1,rest:0,late:0,list:0,cold:null,see:null};
-/* the trip's own song for the road and its boss. The menus, the piano and The Pie itself are always the pie song */
-const songOf=(part,trk=S.trk)=>{const q=SONGS[trk];return q&&q.bad<4&&q.parts[part]&&part!=='menu'&&part!=='calm'&&!(S.bossK==='pie'&&(part==='card'||part==='boss'||part==='end'))?q:SONGS.pie};
+const Tune={g:null,q:SONGS.pie,part:null,i:0,p:0,t:0,soft:0,segs:[],box:{},got:0,bad:0,vol:-1,at:0,rest:0,late:0,list:0,cold:null,see:null};
+/* the trip's own song for the road and its boss, and The Pie's when it is The Pie. The menus and the piano are always the pie song */
+const songOf=(part,trk=S.trk)=>{const q=SONGS[S.bossK==='pie'&&(part==='card'||part==='boss'||part==='end')?'thepie':trk];return q&&q.bad<4&&q.parts[part]&&part!=='menu'&&part!=='calm'?q:SONGS.pie};
 /* the list of trip songs, asked for once */
 function songList(){if(Tune.list)return;Tune.list=1;fetch('music/songs.json').then(x=>x.ok?x.json():{}).then(d=>{for(const k in d)try{addSong(k,d[k])}catch(e){}},()=>{Tune.list=0;Tune.bad++})}
 /* one file of a song: fetched once and kept, but only unpacked while it is needed */
@@ -41,7 +42,7 @@ function lineUp(){const c=Snd.c,now=c.currentTime,s=Tune.q;Tune.segs=Tune.segs.f
 const segAt=t=>Tune.segs.find(q=>q.t0<=t&&t<q.t1),songAt=t=>{const q=segAt(t);return q?q.p0+t-q.t0:-1};
 /* go to another part. when: the moment it happens. out, soft: how long the old bit takes to go and the new one to come in */
 function cutTo(s,part,when,out=.02,soft=0){for(const q of Tune.segs){if(q.t0>=when-.001){try{q.o.stop()}catch(e){}q.g.disconnect();q.t1=0}else if(q.t1>when-.03){const a=Math.max(when-out,Snd.c.currentTime);q.g.gain.cancelScheduledValues(a);q.g.gain.setValueAtTime(q.s.vol,a);q.g.gain.linearRampToValueAtTime(0,when+out);try{q.o.stop(when+out+.02)}catch(e){}q.t1=when}}
-  Tune.q=s;Tune.part=part;Tune.t=when;Tune.i=0;Tune.p=startOf(s,part);Tune.soft=soft;Tune.late=0;if(part==='road')s.goes++}
+  Tune.q=s;Tune.part=part;Tune.t=Tune.at=when;Tune.i=0;Tune.p=startOf(s,part);Tune.soft=soft;Tune.late=0;if(part==='road')s.goes++}
 /* the pie song comes in at verse two on every second trip, a trip's own song on every second go */
 const startOf=(s,part)=>part==='road'&&s.alt!=null&&(s===SONGS.pie?S.depth%2===0:s.goes%2===1)?s.alt:s.parts[part].p[0][0];
 /* the next moment that sits in the beat the same way the start of the new part does, so the pulse never trips */
@@ -65,7 +66,8 @@ function tune(){const c=Snd.c,live=!!c&&c.state==='running',cold=Snd.on&&!live,s
   songList();if(!Tune.g){Tune.g=c.createGain();Tune.g.gain.value=0;Tune.g.connect(Snd.out)}
   const now=c.currentTime,[want,vol]=mood(),had=Tune.part,s=want?songOf(want):Tune.q,riff=q=>q==='menu'||q==='road';
   if(want&&(want!==had||s!==Tune.q)&&S.mode!=='dying'){const p=songAt(now);
-    if(s===Tune.q&&riff(want)&&(riff(had)||had==='open')&&p>=s.parts.road.p[0][0]-1.3&&(had==='open'||p<s.parts.menu.p[0][1]-.2)){Tune.part=want;if(had!=='open')Tune.i=0}      // same riff, so it just carries on
+    if(want==='calm'&&had==='end'&&now<Tune.at+Tune.q.hold);      // let him finish the line
+    else if(s===Tune.q&&riff(want)&&(riff(had)||had==='open')&&p>=s.parts.road.p[0][0]-1.3&&(had==='open'||p<s.parts.menu.p[0][1]-.2)){Tune.part=want;if(had!=='open')Tune.i=0}      // same riff, so it just carries on
     else if(had&&Tune.vol>.05&&!piece(s,pieceAt(s,startOf(s,want)))&&now<(Tune.late||(Tune.late=now+4)));      // not here yet, so what is playing hangs on a moment
     else if(!had){/* a breath after the big finish, then on with it */if(Tune.rest<now)cutTo(s,want,now+.06)}
     else if(want==='open')cutTo(s,'open',now+.3,.22,.2);

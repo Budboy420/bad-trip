@@ -8,7 +8,7 @@ in vec2 p;out vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,
 const FS=`#version 300 es
 precision highp float;precision highp int;
 in vec2 v;out vec4 o;
-uniform sampler2D S;uniform vec2 cam,ext,res;uniform float T,melt,amb,px,split,world;
+uniform sampler2D S;uniform vec2 cam,ext,res;uniform float T,melt,amb,px,split,world,hush;
 uniform vec4 car,beam,bosses,flash,wave[3];
 const float PI=3.14159265;
 const vec3 A[7]=vec3[7](vec3(.93,.25,.53),vec3(.98,.53,.13),vec3(.99,.82,.24),vec3(.07,.62,.60),vec3(.42,.19,.62),vec3(.13,.11,.30),vec3(.60,.84,.16));
@@ -102,7 +102,7 @@ void main(){
   /* melt spreads through the paddocks in blobs */
   float k=melt*1.32-ns(w*.0035+3.7)*.98-.04;k=max(k,split*1.2-.1);
   float ink;
-  if(k>-.05){vec3 q=wi==1?fieldP(w,ink):wi==2?sugarP(w,ink):wi==3?guiltP(w,w,ink):wi==4?egoP(w,ink):trip(w,w,smoothstep(.34,.8,melt),ink);if(split>0.&&wi>0){float s=distance(w,bosses.xy)-distance(w,bosses.zw);q=mix(q,s<0.?mix(q,H[3],.55):mix(q,D[0],.6),split);}q=mix(q,vec3(.05,.04,.09),ink);float kw=max(fwidth(k),2e-4);c=mix(c,q,smoothstep(-kw,kw,k));c=mix(c,vec3(.05,.04,.08),1.-smoothstep(1.6,3.2,abs(k)/kw));}
+  if(k>-.05){vec3 q=wi==1?fieldP(w,ink):wi==2?sugarP(w,ink):wi==3?guiltP(w,w,ink):wi==4?egoP(w,ink):trip(w,w,smoothstep(.34,.8,melt),ink);if(split>0.&&wi>0){float s=distance(w,bosses.xy)-distance(w,bosses.zw);q=mix(q,s<0.?mix(q,H[3],.55):mix(q,D[0],.6),split);}q=mix(q,vec3(.05,.04,.09),ink*(1.-hush*.62));float kw=max(fwidth(k),2e-4);c=mix(c,q,smoothstep(-kw,kw,k));c=mix(c,vec3(.05,.04,.08),1.-smoothstep(1.6,3.2,abs(k)/kw));}
   /* road */
   float e=d-R;
   if(e<60.){
@@ -117,8 +117,10 @@ void main(){
     float fd=abs(d-(R+38.));
     if(oth>R+62.){float ps=mod(al,86.)-43.;c=mix(c,vec3(.80,.78,.70),aa(fd-.9)*.75);float po=length(vec2(d-(R+38.),ps));c=mix(c,vec3(.05,.04,.08),aa(po-7.));c=mix(c,vec3(.62,.47,.33),aa(po-4.6));}
   }
+  /* the trip backs off around you, so you can see what is coming */
+  vec2 rel=w-car.xy;{float hs=hush*(.50+.45*(1.-smoothstep(150.,480.,length(rel))));float lm=dot(c,vec3(.30,.55,.15));vec3 dk=mix(vec3(lm),c,.95)*(.27/(.40+lm))+vec3(.022,.016,.060);c=mix(c,dk,hs);}
   /* light: a dark night that starts to glow by itself */
-  vec2 rel=w-car.xy;float fw=dot(rel,car.zw),sd=abs(dot(rel,vec2(-car.w,car.z)));
+float fw=dot(rel,car.zw),sd=abs(dot(rel,vec2(-car.w,car.z)));
   float cone=step(20.,fw)*(1.-smoothstep(-6.,6.,sd-(26.+fw*.36)))*(1.-smoothstep(330.,520.,fw)),cone2=step(20.,fw)*(1.-smoothstep(-5.,5.,sd-(14.+fw*.19)))*(1.-smoothstep(230.,400.,fw));
   float L=amb+(1.-amb)*(.62*cone+.62*cone2+.42*(1.-smoothstep(40.,200.,length(rel))));
   c*=mix(vec3(.74,.86,1.2),vec3(1.06,1.,.88),clamp(L-(amb-.4),0.,1.)*(1.-amb*.6))*min(L,1.28);
@@ -140,7 +142,7 @@ if(gl){const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compi
   const P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,VS));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(P);gl.useProgram(P);
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   const a=gl.getAttribLocation(P,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
-  for(const n of['cam','ext','res','T','melt','amb','px','split','world','car','beam','bosses','flash','wave'])U[n]=gl.getUniformLocation(P,n);
+  for(const n of['cam','ext','res','T','melt','amb','px','split','world','hush','car','beam','bosses','flash','wave'])U[n]=gl.getUniformLocation(P,n);
   gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true)}
 else flat=view.getContext('2d');
@@ -152,13 +154,13 @@ function plain(f){const c=flat,k=view.width/f.ew,x0=f.cx-f.ew/2,y0=f.cy-f.eh/2,x
   c.beginPath();for(let n=Math.floor((x0-400)/RL);n<=(x1+400)/RL;n++)for(let y=y0-90,s=1;y<y1+160;y+=70,s=0)c[s?'moveTo':'lineTo'](n*RL+wobX(y),y);
   for(let m=Math.floor((y0-400)/RM);m<=(y1+400)/RM;m++)for(let x=x0-90,s=1;x<x1+160;x+=70,s=0)c[s?'moveTo':'lineTo'](x,m*RM+wobY(x));
   c.lineJoin='round';c.lineWidth=ROAD*2+16;c.strokeStyle=INK;c.stroke();c.lineWidth=ROAD*2;c.strokeStyle=Q[2];c.stroke();c.lineWidth=9;c.strokeStyle=Q[3];c.setLineDash([64,72]);c.stroke();c.setLineDash([]);
-  c.setTransform(1,0,0,1,0,0);if(f.amb<1){c.fillStyle=`rgba(8,6,30,${((1-f.amb)*.62).toFixed(2)})`;c.fillRect(0,0,view.width,view.height)}
+  c.setTransform(1,0,0,1,0,0);const dk=Math.max((1-f.amb)*.62,(f.hush||0)*.44);if(dk>.01){c.fillStyle=`rgba(8,6,30,${dk.toFixed(2)})`;c.fillRect(0,0,view.width,view.height)}
   c.drawImage(scene,0,0);const F=f.flash;if(F&&F[3]>.01){c.fillStyle=`rgba(${F.slice(0,3).map(v=>Math.round(v*255)).join()},${F[3].toFixed(2)})`;c.fillRect(0,0,view.width,view.height)}}
 /* paints the finished frame: f holds camera, melt, light and effects */
 function present(f){
   if(!gl)return plain(f);
   gl.viewport(0,0,view.width,view.height);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,scene);
   gl.uniform2f(U.cam,f.cx,f.cy);gl.uniform2f(U.ext,f.ew,f.eh);gl.uniform2f(U.res,view.width,view.height);
-  gl.uniform1f(U.T,f.t);gl.uniform1f(U.melt,f.melt);gl.uniform1f(U.amb,f.amb);gl.uniform1f(U.px,f.ew/view.width);gl.uniform1f(U.split,f.split);gl.uniform1f(U.world,f.world||0);
+  gl.uniform1f(U.T,f.t);gl.uniform1f(U.melt,f.melt);gl.uniform1f(U.amb,f.amb);gl.uniform1f(U.px,f.ew/view.width);gl.uniform1f(U.split,f.split);gl.uniform1f(U.world,f.world||0);gl.uniform1f(U.hush,f.hush||0);
   gl.uniform4fv(U.car,f.car);gl.uniform4fv(U.beam,f.beam);gl.uniform4fv(U.bosses,f.bosses);gl.uniform4fv(U.flash,f.flash);gl.uniform4fv(U.wave,f.wave);
   gl.drawArrays(gl.TRIANGLES,0,3)}

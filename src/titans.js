@@ -4,7 +4,7 @@ const ringBoss=(kind,o)=>({kind,m:bossM(),t:0,r:790,add:9,pie:13,...o});
 /* a hand between rounds: a pie if you are hurt, and something small to run over */
 function helpOut(dt,who='mower',n=3,cap=7){const B=boss;B.pie-=dt;if(B.pie<0){B.pie=16;if(car.hp<car.max*.7){const a=R()*TAU;pies.push({x:B.x+Math.cos(a)*rnd(160,500),y:B.y+Math.sin(a)*rnd(160,500),t:0})}}B.add-=dt;if(B.add<0){B.add=10;for(let i=0;i<n&&foes.length<cap;i++)addFoe(who,...edge())}}
 /* everything a new boss does when it goes down */
-function bossOver(b,n=30){for(let i=0;i<7;i++)burst(b.x+rnd(-90,90),b.y-(b.z||0)+rnd(-90,90),1.8);wave(b.x,b.y,54);S.shake=20;S.slow=.35;S.slowT=1;for(let i=0;i<n;i++)coins.push({x:b.x,y:b.y,vx:rnd(-460,460),vy:rnd(-460,460),v:1,t:R()*6});hexes=[];beams=[];runes=[];for(const e of foes)if(!e.dead)kill(e,'other')}
+function bossOver(b,n=30){for(let i=0;i<7;i++)burst(b.x+rnd(-90,90),b.y-(b.z||0)+rnd(-90,90),1.8);wave(b.x,b.y,54);freeze(.16);S.shake=20;S.slow=.35;S.slowT=1;for(let i=0;i<n;i++)coins.push({x:b.x,y:b.y,vx:rnd(-460,460),vy:rnd(-460,460),v:1,t:R()*6});hexes=[];beams=[];runes=[];for(const e of foes)if(!e.dead)kill(e,'other')}
 const inRing=(x,y,m=90)=>{const B=boss,dx=x-B.x,dy=y-B.y,d=hyp(dx,dy),l=B.r-m;return d>l?[B.x+dx/d*l,B.y+dy/d*l]:[x,y]};
 /* a big solid thing you can hit. Returns how hard you hit it */
 function bump(x,y,r,b,d=0,by){const q=carGap(x,y);if(q.d>=r||car.dead)return 0;const v=car.vx*q.nx+car.vy*q.ny;if(d&&hurtCar(d,by)){car.vx-=q.nx*420;car.vy-=q.ny*420;sfx.bonk();return 0}if(v>0){car.vx-=q.nx*v*1.45;car.vy-=q.ny*v*1.45}car.x-=q.nx*Math.max(1,(r-q.d)*.5);car.y-=q.ny*Math.max(1,(r-q.d)*.5);
@@ -116,4 +116,6 @@ function drawPieBoss(){const B=boss,P=B.P;for(const q of B.spots)if(q.at<=0){con
   if(B.heat>.05){g.globalAlpha=.18+.4*B.heat;g.drawImage(glow('#ff5a1f'),P.x-230,P.y-P.z-250,460,460);g.globalAlpha=1}
   put(g,P.hit>.03?whiteOf(s):s,P.x+(P.st==='suck'?rnd(-3,3):0),P.y-P.z-30,Math.sin(P.t*2.2)*.03,1/q,q);if(B.heat>.1)for(let i=0;i<3;i++){const u=(S.vt*.7+i/3)%1;g.globalAlpha=(1-u)*.7*B.heat;g.lineWidth=11;g.strokeStyle='#fff';g.beginPath();const x=P.x-60+i*60,y=P.y-P.z-150-u*90;g.moveTo(x,y);g.quadraticCurveTo(x-18,y-18,x,y-36);g.quadraticCurveTo(x+18,y-54,x,y-72);g.stroke()}g.globalAlpha=1;if(P.st==='cool')stars(P.x,P.y-190,84)}
 /* a soft round light in any colour */
-const GLOW={};function glow(c){if(GLOW[c])return GLOW[c];const k=mk(128,128),x=k.getContext('2d'),q=x.createRadialGradient(64,64,4,64,64,64);q.addColorStop(0,c);q.addColorStop(.35,c+'aa');q.addColorStop(1,c+'00');x.fillStyle=q;x.fillRect(0,0,128,128);return GLOW[c]=k}
+/* a short rainbow, so nothing makes a new colour (and a new glow) every frame */
+const RAIN=[...Array(24)].map((_,i)=>{const h=i/2,f=n=>{const k=(n+h)%12,v=.66-.31*Math.max(-1,Math.min(k-3,9-k,1));return Math.round(v*255).toString(16).padStart(2,'0')};return '#'+f(0)+f(8)+f(4)}),rain=d=>RAIN[((d%360+360)%360/15)|0];
+const GLOW={};function glow(c){if(GLOW[c])return GLOW[c];const c0=c,k=mk(128,128),x=k.getContext('2d');if(c[0]!=='#'||c.length!==7){x.fillStyle='#ffffff';x.fillStyle=c;c=x.fillStyle}const q=x.createRadialGradient(64,64,4,64,64,64);q.addColorStop(0,c);q.addColorStop(.35,c+'aa');q.addColorStop(1,c+'00');x.fillStyle=q;x.fillRect(0,0,128,128);return GLOW[c0]=k}

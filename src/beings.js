@@ -63,7 +63,7 @@ const AI={
           sfx.whip();if(R()<.35){const m=addFoe('mimic',...about(200,300));m.hide=0;m.st=1;m.tm=.6}if(R()<.5)blink(e,...about(240,330),'#ffe14a')}}}};
 const MINI={warlock:['Warlock Paper Scissors','He always goes first'],mantis:['Human Resources','She just wants a quick chat'],jester:['The Trip Adviser','He has some feedback']};
 function miniIn(k){if(S.phase!=='run'||foes.some(e=>e.mini))return;if(!k){if(!S.deckM.length)S.deckM=Object.keys(MINI).sort(()=>R()-.5);k=S.deckM.pop()}const p=about(300,360),e=addFoe(k,p[0],p[1]);e.mini=1;e.cd=1.6;e.f=1;ring(e.x,e.y,'#fff1d0',150);for(let i=0;i<6;i++)parts.push({k:'puff',x:e.x+rnd(-50,50),y:e.y+rnd(-50,50),vx:0,vy:0,r:rnd(20,34),l:.5,m:.5,c:pick(BITS[k])});banner(...MINI[k]);sfx.growl();sfx.choir();S.shake=10}
-function miniDown(e){for(let i=0;i<4;i++)burst(e.x+rnd(-40,40),e.y+rnd(-40,40),1.2);wave(e.x,e.y,38);S.shake=14;S.slowT=.5;spill(e.x,e.y,10);dropIn('gbin',e.x,e.y,120);ev('mini');sfx.win();pop({warlock:'You win',mantis:'You\u2019re fired',jester:'No stars'}[e.k],e.x,e.y-60,'#ffd84a',44);hexes=hexes.filter(h=>h.own!==e)}
+function miniDown(e){for(let i=0;i<4;i++)burst(e.x+rnd(-40,40),e.y+rnd(-40,40),1.2);wave(e.x,e.y,38);S.shake=14;freeze(.13);S.slowT=.5;spill(e.x,e.y,10);dropIn('gbin',e.x,e.y,120);ev('mini');sfx.win();pop({warlock:'You win',mantis:'You\u2019re fired',jester:'No stars'}[e.k],e.x,e.y-60,'#ffd84a',44);hexes=hexes.filter(h=>h.own!==e)}
 const FELL={gummy(e,src){if(e.z<.5||foes.length>92)return;for(const s of[-1,1]){const q=addFoe('gummy',e.x+s*18,e.y+rnd(-10,10));q.z=e.z*.68;q.v=e.v;q.max=q.hp=Math.max(6,e.max*.4);q.r=33*q.z;q.dmg=e.dmg*.72;q.vx=s*rnd(160,300);q.vy=rnd(-200,200);q.goo=e.z>.8?1:.4}sfx.plop()},
   mimic(e){dropIn('bin',e.x,e.y,90)},warlock:miniDown,mantis:miniDown,jester:miniDown};
 
@@ -77,5 +77,14 @@ const TALES={
 const EVERYONE=[[13,()=>coneRun()],[34,()=>{dropIn('bin');say('Someone left a chilly bin out.')}],[63,()=>weird()],[90,()=>coneRun()],[113,()=>weird()],[BOSS_AT-11,()=>say(BOSSES[S.bossK].warn)]];
 const acts=()=>[...TALES[S.trk],...EVERYONE].sort((a,b)=>a[0]-b[0]);
 const CAP={wiz:4,wheel:3,mimic:1,gnome:3};
+/* ---------- They come in groups, and every group has a plan ----------
+   wedge: a V, pointed at you. wall: side by side across your path, with a gap. pincer: from both sides at once. file: one after another */
+const BULK={lob:1.3,pigeon:1.3,possum:.8,gummy:1.7,ghost:1,gnome:2,wiz:2.2,wheel:2.4,elf:1};
+function squad(k,n,how,t=S.clock+(S.depth>1?99:0)){k=k||nextFoe(t);if(k==='mimic'){addFoe(k,...ahead(430,.8));return}
+  n=n||clamp(Math.round((2.6+Math.min(5,t/38)+(S.depth>2?1:0))/(BULK[k]||1)*rnd(.8,1.2)),1,8);if(CAP[k])n=Math.min(n,CAP[k]);
+  how=how||(n<3?'file':pick(t<30?['file','wedge']:['wedge','wedge','wall','pincer','file']));const L=[],go=(j,u,v,x,y,a)=>{const e=addFoe(k,x-Math.cos(a)*u-Math.sin(a)*v,y-Math.sin(a)*u+Math.cos(a)*v);e.a=a;e.mt=S.t+2.4;e.vx=Math.cos(a)*220;e.vy=Math.sin(a)*220;if(k==='pigeon')e.cd=.5+j*.38;if(k==='lob')e.cd=1+j*.26;L.push(e)};
+  const at=(x,y)=>Math.atan2(car.y+car.vy*.7-y,car.x+car.vx*.7-x);
+  if(how==='pincer'){const h=hyp(car.vx,car.vy)>120?Math.atan2(car.vy,car.vx):R()*TAU;for(const s of[-1,1]){const q=h+s*1.35,c=Math.cos(q),d=Math.sin(q),r=Math.min((vw()/2+70)/Math.max(.01,Math.abs(c)),(vh()/2+70)/Math.max(.01,Math.abs(d))),x=cam.x+c*r,y=cam.y+d*r,m=s<0?n>>1:n-(n>>1);for(let i=0;i<m;i++)go(i,i*54,0,x,y,at(x,y))}return L}
+  const[x,y]=edge(how==='wall'?.35:1.1),a=at(x,y);for(let i=0;i<n;i++){const s=i%2?1:-1,j=(i+1)>>1;if(how==='wedge')go(i,j*46,j*s*44,x,y,a);else if(how==='wall'){const q=(i>>1)+1;go(i,0,(q*62)*s,x,y,a)}else go(i,i*54,0,x,y,a)}return L}
 /* who comes through the hedge next */
 function nextFoe(q){let r=R();for(const[k,from,w]of TRIPS[S.trk].foes)if(q>from&&(r-=w)<0)return CAP[k]&&foes.filter(e=>e.k===k).length>=CAP[k]?'mower':k;if(S.depth>1&&(r-=.07)<0)return pick(['wiz','possum','gummy','ghost','lob','pigeon']);return'mower'}

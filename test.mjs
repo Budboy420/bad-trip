@@ -1,7 +1,7 @@
 // node test.mjs : the scoreboard's rules
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { add, cleanRun, list, post, text } from './lib/board.js';
+import { add, answer, cleanRun, list, post, submit, text } from './lib/board.js';
 
 const K = 'k'.repeat(24), A = 'aaaaaaaaaa', B = 'bbbbbbbbbb';
 const run = (km, o) => ({ km, k: 'ss', c: 3, t: 2, n: 400, by: 'a possum', w: 'Twin guns', s: 40, p: 900, g: { g: 1, b: 0, w: 2 }, ...o });
@@ -43,3 +43,24 @@ test('twenty people finish at once and nobody gets lost', async () => {
   await Promise.all([...Array(20)].map((_, i) => post(store, { id: 'player' + String(i).padStart(4, '0'), key: K, n: 'P' + i, run: run(1 + i / 10) }, 40)));
   assert.equal(list(JSON.parse(file)).length, 20); assert.equal(list(JSON.parse(file))[0].n, 'P19');
 });
+
+/* the harder game has a board of its own. Two pretend files stand in for the two real ones */
+const files = () => { const f = {}; return { f, open: (name) => ({ async load() { return { d: f[name] ? JSON.parse(f[name].s) : fresh(), tag: f[name] ? f[name].v : null }; }, async save(x, tag) { const v = f[name] ? f[name].v : null; if (tag !== v) return false; f[name] = { s: JSON.stringify(x), v: (v || 0) + 1 }; return true; } }) }; };
+const names = (L) => L.map((q) => q.n + ' ' + q.km);
+const body = (n, km, o) => ({ id: A, key: K, n, run: run(km), ...o });
+test('a run from the harder game goes on the new board and leaves the old one alone', async () => {
+  const { f, open } = files(); await submit(open, body('Mike', 10.7)); const before = f['scores.json'].s;
+  assert.deepEqual(names((await submit(open, body('Mike', 4.2, { v: 2 }))).list), ['Mike 4.2']); assert.equal(f['scores.json'].s, before);
+});
+test('a run from a page opened before the change still goes on the old board', async () => {
+  const { f, open } = files(); await submit(open, body('Cory', 2.7)); assert.deepEqual(Object.keys(f), ['scores.json']);
+});
+test('the new game is sent both boards, an old page only gets the one it knows', async () => {
+  const { open } = files(); await submit(open, body('Mike', 10.7)); await submit(open, body('Cory', 2.7, { id: B })); await submit(open, body('Cory', 3.1, { id: B, v: 2 }));
+  const now = await answer(open, '2'), then = await answer(open, null);
+  assert.deepEqual(names(now.list), ['Cory 3.1']); assert.deepEqual(names(now.old), ['Mike 10.7', 'Cory 2.7']); assert.deepEqual(names(then.list), ['Mike 10.7', 'Cory 2.7']); assert.ok(!('old' in then));
+});
+test('hidden names are hidden on both boards', async () => {
+  const { open } = files(); await submit(open, body('Rude', 9)); await submit(open, body('Rude', 9, { v: 2 })); const q = await answer(open, '2', ['rude']); assert.deepEqual([q.list, q.old], [[], []]);
+});
+test('a made-up version is treated as the old game', async () => { const { f, open } = files(); await submit(open, body('Mike', 1, { v: '../x' })); assert.deepEqual(Object.keys(f), ['scores.json']); });
