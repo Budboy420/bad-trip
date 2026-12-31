@@ -35,7 +35,7 @@ Every weapon is a small 3D model, photographed from above. You need Python with 
 
 ## Hosting
 
-It runs on Vercel. The scoreboard is one private file in a Vercel Blob store connected to the project, so there are no keys to look after. If the site is put up without the whole repo, `build.mjs` fetches `public/` from the commit named in `game.json`.
+It runs on Vercel. The scoreboard is one private file in a Vercel Blob store connected to the project, so there are no keys to look after. If the site is put up without the whole repo, `build.mjs` fetches `public/` from the commit named in `game.json`. It stops before anything goes live if a piece of a song is missing.
 
 ## The scoreboard
 

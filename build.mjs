@@ -39,4 +39,10 @@ if (missing().length) {
   }
 }
 if (missing().length) throw new Error('Missing from public/: ' + missing().join(', '));
-console.log('Game is in public/. index.html is ' + Math.round(readFileSync('public/index.html').length / 1024) + ' KB');
+
+/* a song cuts out if one of its pieces is missing, so every piece has to be there. The pie song isn't in the list because it's built into the game */
+const songs = { pie: { n: 18 }, ...JSON.parse(readFileSync('public/music/songs.json', 'utf8')) };
+const pieces = Object.entries(songs).flatMap(([k, { n }]) => Array.from({ length: n }, (_, i) => `music/${k}/${String(i).padStart(2, '0')}.mp3`));
+const lost = pieces.filter((f) => !existsSync('public/' + f));
+if (lost.length) throw new Error('Songs with pieces missing: ' + lost.join(', '));
+console.log(`Game is in public/. index.html is ${Math.round(readFileSync('public/index.html').length / 1024)} KB, with ${Object.keys(songs).length} songs in ${pieces.length} pieces`);

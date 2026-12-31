@@ -1,6 +1,11 @@
-// node test.mjs : the scoreboard's rules
+// node test.mjs : the scoreboard's rules, and what has to be there before the site goes up
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
 import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { add, answer, cleanRun, list, post, submit, text } from './lib/board.js';
 
 const K = 'k'.repeat(24), A = 'aaaaaaaaaa', B = 'bbbbbbbbbb';
@@ -64,3 +69,16 @@ test('hidden names are hidden on both boards', async () => {
   const { open } = files(); await submit(open, body('Rude', 9)); await submit(open, body('Rude', 9, { v: 2 })); const q = await answer(open, '2', ['rude']); assert.deepEqual([q.list, q.old], [[], []]);
 });
 test('a made-up version is treated as the old game', async () => { const { f, open } = files(); await submit(open, body('Mike', 1, { v: '../x' })); assert.deepEqual(Object.keys(f), ['scores.json']); });
+
+/* a pretend site with whole songs in it, less any files named in `lose`. Then the real build is run on it */
+const buildWith = (songs, ...lose) => {
+  const home = mkdtempSync(join(tmpdir(), 'bt-')), add = (f, s = 'x') => { const p = join(home, 'public', f); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, s); };
+  for (const f of ['index.html', 'art.js', 'armsart.js', 'fonts.css', 'preview.jpg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest']) add(f);
+  add('music/songs.json', JSON.stringify(songs));
+  for (const [k, { n }] of Object.entries({ pie: { n: 18 }, ...songs })) for (let i = 0; i < n; i++) add(`music/${k}/${String(i).padStart(2, '0')}.mp3`);
+  for (const f of lose) rmSync(join(home, 'public', f));
+  try { return spawnSync(process.execPath, [fileURLToPath(new URL('./build.mjs', import.meta.url))], { cwd: home, encoding: 'utf8' }); } finally { rmSync(home, { recursive: true }); }
+};
+test('the site goes up when every song is whole', () => { const r = buildWith({ power: { n: 13 }, ego: { n: 12 } }); assert.equal(r.status, 0, r.stderr); assert.match(r.stdout, /3 songs/); });
+test('the site stays as it was if a piece of a song is missing', () => { const r = buildWith({ power: { n: 13 }, ego: { n: 12 } }, 'music/ego/11.mp3'); assert.notEqual(r.status, 0); assert.match(r.stderr, /music\/ego\/11\.mp3/); });
+test('the pie song has to be whole too', () => { const r = buildWith({}, 'music/pie/17.mp3'); assert.notEqual(r.status, 0); assert.match(r.stderr, /music\/pie\/17\.mp3/); });
